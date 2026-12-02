@@ -1,6 +1,6 @@
-import { handleCatalogProxy } from "./functions/api/catalogProxy";
+import { handleCatalogProxy, type ProxyEnv } from "./functions/api/catalogProxy";
 
-interface WorkerEnv {
+interface WorkerEnv extends ProxyEnv {
   ASSETS: {
     fetch: (request: Request) => Promise<Response>;
   };
@@ -17,7 +17,7 @@ export default {
         .replace(/^\/api\/?/, "")
         .split("/")
         .filter(Boolean);
-      return handleCatalogProxy(request, segments);
+      return handleCatalogProxy(request, segments, env);
     }
     return env.ASSETS.fetch(request);
   },

@@ -47,6 +47,12 @@ export const PlayerBar: React.FC = () => {
   const progressPct =
     duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
   const fav = isFavorite(currentTrack.id);
+  const isFullMode =
+    playbackMode === "musickit" || playbackMode === "authorized-stream";
+  const officialUrl =
+    currentTrack.externalUrl ||
+    currentTrack.appleMusicUrl ||
+    currentTrack.deezerUrl;
 
   return (
     <>
@@ -109,12 +115,14 @@ export const PlayerBar: React.FC = () => {
             >
               <span>{currentTrack.artistName}</span>
               <span
-                className={`playback-badge ${
-                  playbackMode === "musickit" ? "full" : "preview"
-                }`}
+                className={`playback-badge ${isFullMode ? "full" : "preview"}`}
                 style={{ padding: "1px 6px", fontSize: 9 }}
               >
-                {playbackMode === "musickit" ? "Completa" : "Preview 30s"}
+                {playbackMode === "musickit"
+                  ? "Completa"
+                  : playbackMode === "authorized-stream"
+                    ? `Stream · ${currentTrack.source.toUpperCase()}`
+                    : "Preview 30s"}
               </span>
             </div>
           </div>
@@ -186,13 +194,13 @@ export const PlayerBar: React.FC = () => {
                 <ChevronDown size={18} />
               </button>
               <span
-                className={`playback-badge ${
-                  playbackMode === "musickit" ? "full" : "preview"
-                }`}
+                className={`playback-badge ${isFullMode ? "full" : "preview"}`}
               >
                 {playbackMode === "musickit"
                   ? "Completa · Apple MusicKit"
-                  : "Vista previa legal · 30s"}
+                  : playbackMode === "authorized-stream"
+                    ? `Stream autorizado · ${currentTrack.source.toUpperCase()}`
+                    : "Vista previa legal · 30s"}
               </span>
               <button
                 type="button"
@@ -368,7 +376,9 @@ export const PlayerBar: React.FC = () => {
                   <ShieldCheck size={15} color="var(--accent)" />
                   {playbackMode === "musickit"
                     ? "Reproduciendo pista completa autorizada"
-                    : "Reproducción legal: vista previa oficial de 30 s"}
+                    : playbackMode === "authorized-stream"
+                      ? currentTrack.licenseName || "Stream autorizado por el proveedor oficial"
+                      : "Reproducción legal: vista previa oficial de 30 s"}
                 </span>
                 <div style={{ display: "flex", gap: 8 }}>
                   {musicKitStatus === "needs_login" && (
@@ -380,15 +390,15 @@ export const PlayerBar: React.FC = () => {
                       Conectar Apple Music
                     </button>
                   )}
-                  {currentTrack.appleMusicUrl && (
+                  {officialUrl && (
                     <a
-                      href={currentTrack.appleMusicUrl}
+                      href={officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="pill-btn"
                       style={{ textDecoration: "none" }}
                     >
-                      Abrir <ExternalLink size={12} />
+                      Abrir fuente <ExternalLink size={12} />
                     </a>
                   )}
                 </div>

@@ -2,8 +2,8 @@ name: Actualización programada del catálogo MY MUSIC
 
 on:
   schedule:
-    # Ejecuta cada 6 horas, separado de los despliegues de código
-    - cron: "0 */6 * * *"
+    # Actualización periódica del catálogo cada 3 horas. La disponibilidad depende de cada API.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:

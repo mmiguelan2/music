@@ -40,7 +40,15 @@ async function main() {
       await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
       await page.waitForSelector(".spotlight-card", { timeout: 15000 });
       await page.waitForSelector(".album-card img", { timeout: 15000 });
+      await page.waitForSelector("text=Venezuela", { timeout: 10000 });
       await page.waitForTimeout(1800);
+      const logoLoaded = await page.evaluate(() => {
+        const img = document.querySelector('img[alt="Logo VE MY MUSIC"]');
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      });
+      if (!logoLoaded) {
+        throw new Error("VE Logo image failed to load");
+      }
       await page.screenshot({ path: path.join(ARTIFACTS_DIR, "01-desktop-home.png") });
       await page.locator(".artist-avatar").first().scrollIntoViewIfNeeded();
       await page.waitForTimeout(1500);

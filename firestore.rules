@@ -6,23 +6,46 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
     function isAdmin() {
       return isSignedIn() && (
         request.auth.token.admin == true ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.token.email))
+        (
+          request.auth.token.email != null &&
+          exists(/databases/$(database)/documents/admins/$(request.auth.token.email))
+        )
       );
     }
 
-    // Biblioteca privada del usuario: favoritos, artistas seguidos, álbumes guardados, listas, historial
-    match /users/{userId}/{document=**} {
-      allow read, write: if isOwner(userId);
+    function isInvitedMember() {
+      return isSignedIn() && (
+        isAdmin() ||
+        exists(/databases/$(database)/documents/members/$(request.auth.uid)) ||
+        (
+          request.auth.token.email != null &&
+          request.auth.token.email_verified == true &&
+          exists(/databases/$(database)/documents/invites/$(request.auth.token.email))
+        )
+      );
     }
 
-    // Catálogo público y radar curado: lectura pública, escritura exclusiva del administrador principal
+    // Miembros aprobados por UID (solo lectura propia o administrador; escritura exclusiva admin)
+    match /members/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Invitaciones por correo verificado (gestionadas únicamente por el administrador)
+    match /invites/{email} {
+      allow read: if isSignedIn() && (request.auth.token.email == email || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Biblioteca privada: cada invitado aprobado solo puede acceder a sus propios datos
+    match /users/{userId}/{document=**} {
+      allow read, write: if isInvitedMember() && request.auth.uid == userId;
+    }
+
+    // Catálogo público y radar: lectura abierta, escritura exclusiva del administrador
     match /catalog/{document=**} {
       allow read: if true;
       allow write: if isAdmin();
@@ -33,7 +56,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Lista de administradores (solo lectura por el propio admin o vía consola Firebase)
+    // Lista de administradores: administrada únicamente desde Firebase Console
     match /admins/{email} {
       allow read: if isSignedIn() && request.auth.token.email == email;
       allow write: if false;

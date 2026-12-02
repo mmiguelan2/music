@@ -3,6 +3,7 @@ import {
   Bookmark,
   CheckCheck,
   Clock,
+  Download,
   Heart,
   ListMusic,
   Play,
@@ -16,7 +17,11 @@ import { AlbumCard } from "../components/AlbumCard";
 import { ArtistCard } from "../components/ArtistCard";
 import { TrackRow } from "../components/TrackRow";
 import { useApp } from "../context/AppContext";
-import { fetchArtistReleasesForRadar, formatReleaseDate } from "../services/catalogApi";
+import {
+  fetchArtistReleasesForRadar,
+  formatReleaseDate,
+  formatTimestamp,
+} from "../services/catalogApi";
 import type { RadarRelease } from "../types/music";
 
 type LibrarySubTab =
@@ -25,37 +30,45 @@ type LibrarySubTab =
   | "artists"
   | "albums"
   | "playlists"
+  | "offline"
   | "history";
 
 export const LibraryView: React.FC = () => {
   const {
     library,
+    user,
+    firebaseConfigured,
+    setAuthModalOpen,
     playTrack,
     createPlaylist,
     deletePlaylist,
     removeTrackFromPlaylist,
     markRadarSeen,
     clearHistory,
+    deleteOfflineTrack,
     setActiveTab,
   } = useApp();
 
   const [subTab, setSubTab] = useState<LibrarySubTab>("radar");
   const [radarItems, setRadarItems] = useState<RadarRelease[]>([]);
   const [radarLoading, setRadarLoading] = useState(false);
+  const [radarUpdatedAt, setRadarUpdatedAt] = useState<string>("");
   const [radarFilter, setRadarFilter] = useState<"all" | "singles" | "albums">("all");
   const [newPlaylistName, setNewPlaylistName] = useState("");
   const [expandedPlaylistId, setExpandedPlaylistId] = useState<string | null>(
     library.playlists[0]?.id || null
   );
 
-  const loadRadar = async () => {
+  const loadRadar = async (forceRefresh = false) => {
     setRadarLoading(true);
     try {
       const items = await fetchArtistReleasesForRadar(
         library.followedArtists,
-        library.lastRadarSeenAt
+        library.lastRadarSeenAt,
+        forceRefresh
       );
       setRadarItems(items);
+      setRadarUpdatedAt(new Date().toISOString());
     } finally {
       setRadarLoading(false);
     }
@@ -66,7 +79,7 @@ export const LibraryView: React.FC = () => {
     .join("|");
 
   useEffect(() => {
-    void loadRadar();
+    void loadRadar(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [followedArtistsKey]);
 
@@ -77,6 +90,7 @@ export const LibraryView: React.FC = () => {
   });
 
   const unseenCount = radarItems.filter((r) => r.isUnseen).length;
+  const offlineRecords = library.offlineTracks || [];
 
   const handleCreatePlaylist = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,12 +103,33 @@ export const LibraryView: React.FC = () => {
   return (
     <div className="page-container">
       <header className="page-header">
-        <p className="eyebrow">MI BIBLIOTECA Y RADAR</p>
-        <h1 className="page-title">Tu colección privada.</h1>
-        <p className="page-subtitle">
-          Favoritos, artistas seguidos, álbumes guardados, listas personalizadas,
-          historial y Radar Musical automático.
-        </p>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
+        >
+          <div>
+            <p className="eyebrow">MI BIBLIOTECA Y RADAR</p>
+            <h1 className="page-title">Tu colección privada.</h1>
+            <p className="page-subtitle">
+              Favoritos, artistas seguidos, álbumes guardados, listas, offline autorizado,
+              historial y Radar Musical.
+            </p>
+          </div>
+          {firebaseConfigured && !user && (
+            <button
+              type="button"
+              className="pill-btn"
+              onClick={() => setAuthModalOpen(true)}
+            >
+              Acceso por invitación (sincronizar nube)
+            </button>
+          )}
+        </div>
 
         <div className="chips-row" style={{ marginTop: 14 }}>
           <button
@@ -139,6 +174,14 @@ export const LibraryView: React.FC = () => {
           </button>
           <button
             type="button"
+            className={`chip ${subTab === "offline" ? "active" : ""}`}
+            onClick={() => setSubTab("offline")}
+          >
+            <Download size={13} style={{ verticalAlign: "-2px", marginRight: 5 }} />
+            Offline ({offlineRecords.length})
+          </button>
+          <button
+            type="button"
             className={`chip ${subTab === "history" ? "active" : ""}`}
             onClick={() => setSubTab("history")}
           >
@@ -162,16 +205,21 @@ export const LibraryView: React.FC = () => {
               }}
             >
               <div>
-                <p className="eyebrow">RADAR DE LANZAMIENTOS AUTOMÁTICO</p>
+                <p className="eyebrow">RADAR DE LANZAMIENTOS · FUENTE: ITUNES SEARCH</p>
                 <h2 style={{ margin: 0, fontSize: 20 }}>
                   Siguiendo a {library.followedArtists.map((a) => a.name).join(", ")}
                 </h2>
+                {radarUpdatedAt && (
+                  <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--text-secondary)" }}>
+                    Actualizado: {formatTimestamp(radarUpdatedAt)}
+                  </p>
+                )}
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <button
                   type="button"
                   className="pill-btn"
-                  onClick={() => void loadRadar()}
+                  onClick={() => void loadRadar(true)}
                   disabled={radarLoading}
                 >
                   <RefreshCw size={13} /> {radarLoading ? "Actualizando..." : "Comprobar ahora"}
@@ -438,6 +486,77 @@ export const LibraryView: React.FC = () => {
               );
             })}
           </div>
+        </section>
+      )}
+
+      {/* OFFLINE AUTORIZADO */}
+      {subTab === "offline" && (
+        <section>
+          <div className="section-header">
+            <div>
+              <h2>Offline autorizado (con licencia)</h2>
+              <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "var(--text-secondary)" }}>
+                Solo se guardan localmente pistas cuyo proveedor y licencia permiten descarga
+                expresa (Audius descargable o Jamendo Creative Commons). La app no extrae ni
+                almacena audio protegido.
+              </p>
+            </div>
+            {offlineRecords.length > 0 && (
+              <button
+                type="button"
+                className="pill-btn primary"
+                onClick={() =>
+                  void playTrack(
+                    offlineRecords[0].track,
+                    offlineRecords.map((o) => o.track)
+                  )
+                }
+              >
+                <Play size={13} /> Reproducir offline
+              </button>
+            )}
+          </div>
+
+          {offlineRecords.length > 0 ? (
+            <div className="track-list">
+              {offlineRecords.map((rec, idx) => (
+                <div key={rec.track.id}>
+                  <TrackRow
+                    track={rec.track}
+                    queueContext={offlineRecords.map((o) => o.track)}
+                    indexLabel={idx + 1}
+                    trailingAction={
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        style={{ width: 32, height: 32 }}
+                        aria-label="Eliminar de offline"
+                        onClick={() => void deleteOfflineTrack(rec.track.id)}
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    }
+                  />
+                  <div
+                    style={{
+                      fontSize: 11,
+                      color: "var(--text-tertiary)",
+                      padding: "2px 12px 6px",
+                    }}
+                  >
+                    {rec.attribution} · Licencia: {rec.licenseName}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="panel">
+              <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: 13.5 }}>
+                Aún no tienes pistas descargadas. Busca pistas con descarga habilitada en
+                Audius o Jamendo y pulsa el ícono de descarga.
+              </p>
+            </div>
+          )}
         </section>
       )}
 

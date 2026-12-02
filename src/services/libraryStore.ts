@@ -20,6 +20,7 @@ export function createDefaultLibraryState(): LibraryState {
       },
     ],
     history: [],
+    offlineTracks: [],
     lastRadarSeenAt: undefined,
   };
 }
@@ -43,6 +44,9 @@ export function loadLocalLibrary(): LibraryState {
       savedAlbums: Array.isArray(parsed.savedAlbums) ? parsed.savedAlbums : defaults.savedAlbums,
       playlists: Array.isArray(parsed.playlists) ? parsed.playlists : defaults.playlists,
       history: Array.isArray(parsed.history) ? parsed.history : defaults.history,
+      offlineTracks: Array.isArray(parsed.offlineTracks)
+        ? parsed.offlineTracks
+        : defaults.offlineTracks,
       lastRadarSeenAt: parsed.lastRadarSeenAt,
     };
   } catch {
@@ -81,6 +85,7 @@ export function mergeLibraries(local: LibraryState, remote: LibraryState): Libra
     history: [...local.history, ...remote.history]
       .sort((a, b) => new Date(b.playedAt).getTime() - new Date(a.playedAt).getTime())
       .slice(0, 80),
+    offlineTracks: local.offlineTracks || [],
     lastRadarSeenAt:
       [local.lastRadarSeenAt, remote.lastRadarSeenAt]
         .filter((d): d is string => Boolean(d))

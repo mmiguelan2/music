@@ -1,17 +1,24 @@
+export interface ProxyEnv {
+  JAMENDO_CLIENT_ID?: string;
+}
+
 const PROVIDERS: Record<string, { base: string; ttl: number }> = {
   itunes: { base: "https://itunes.apple.com", ttl: 300 },
   "apple-rss": { base: "https://rss.applemarketingtools.com", ttl: 900 },
   deezer: { base: "https://api.deezer.com", ttl: 300 },
+  audius: { base: "https://api.audius.co/v1", ttl: 300 },
   musicbrainz: { base: "https://musicbrainz.org/ws/2", ttl: 1800 },
 };
 
 /**
  * Shared edge proxy handler for official/public music catalog APIs.
- * Used by both Cloudflare Pages Functions and Cloudflare Workers Assets.
+ * Supports iTunes, Apple RSS, Deezer, Audius, MusicBrainz, and optional Jamendo
+ * (using server-only JAMENDO_CLIENT_ID secret, never exposed to client).
  */
 export async function handleCatalogProxy(
   request: Request,
-  routeSegments: string[]
+  routeSegments: string[],
+  env: ProxyEnv = {}
 ): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, {
@@ -33,6 +40,66 @@ export async function handleCatalogProxy(
   }
 
   const providerKey = routeSegments[0];
+  const subPath = routeSegments.slice(1).join("/");
+  const incomingUrl = new URL(request.url);
+
+  // Jamendo requires a server-side client_id configured in Cloudflare Secrets
+  if (providerKey === "jamendo") {
+    const clientId = env.JAMENDO_CLIENT_ID?.trim();
+    if (!clientId) {
+      return new Response(
+        JSON.stringify({
+          configured: false,
+          results: [],
+          message: "JAMENDO_CLIENT_ID no configurado en el servidor.",
+        }),
+        {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "public, max-age=120",
+          },
+        }
+      );
+    }
+    const target = new URL(`https://api.jamendo.com/v3.0/${subPath}`);
+    incomingUrl.searchParams.forEach((value, key) => {
+      if (key !== "client_id") target.searchParams.set(key, value);
+    });
+    target.searchParams.set("client_id", clientId);
+    target.searchParams.set("format", "json");
+
+    try {
+      const upstream = await fetch(target.toString(), {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "MY-MUSIC-PWA/1.0 (contact@mymusic.app)",
+        },
+      });
+      const body = await upstream.arrayBuffer();
+      return new Response(body, {
+        status: upstream.status,
+        headers: {
+          "Content-Type":
+            upstream.headers.get("Content-Type") || "application/json; charset=utf-8",
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "public, max-age=300, s-maxage=300",
+        },
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Jamendo unavailable";
+      return new Response(JSON.stringify({ error: "Jamendo proxy error", details: message }), {
+        status: 502,
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+  }
+
   const provider = providerKey ? PROVIDERS[providerKey] : undefined;
 
   if (!provider) {
@@ -42,8 +109,6 @@ export async function handleCatalogProxy(
     });
   }
 
-  const subPath = routeSegments.slice(1).join("/");
-  const incomingUrl = new URL(request.url);
   const targetUrl = `${provider.base}/${subPath}${incomingUrl.search}`;
 
   try {

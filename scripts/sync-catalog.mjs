@@ -10,23 +10,38 @@ const RADAR_ARTISTS = [
 ];
 
 const FEATURED_ARTISTS = [
-  ...RADAR_ARTISTS,
-  { id: "1107001918", name: "Rauw Alejandro", genre: "Urbano Latino", countryHint: "Puerto Rico" },
+  // Prioridad Venezuela, Colombia y México + referentes latinos
+  { id: "rawayana", name: "Rawayana", genre: "Pop / Alternativo", countryHint: "Venezuela" },
+  { id: "danny-ocean", name: "Danny Ocean", genre: "Pop Latino", countryHint: "Venezuela" },
+  { id: "alleh", name: "Alleh", genre: "Urbano / Merenguetón", countryHint: "Venezuela" },
+  { id: "lasso", name: "Lasso", genre: "Pop Latino", countryHint: "Venezuela" },
   { id: "518674324", name: "Feid", genre: "Reguetón", countryHint: "Colombia" },
   { id: "643419901", name: "KAROL G", genre: "Urbano Latino", countryHint: "Colombia" },
+  { id: "blessd", name: "Blessd", genre: "Urbano Latino", countryHint: "Colombia" },
   { id: "1478052797", name: "Peso Pluma", genre: "Regional Mexicano", countryHint: "México" },
+  { id: "1293700068", name: "Fuerza Regida", genre: "Regional Mexicano", countryHint: "México / EE. UU." },
+  { id: "natanael-cano", name: "Natanael Cano", genre: "Corridos Tumbados", countryHint: "México" },
+  { id: "1126808565", name: "Bad Bunny", genre: "Urbano Latino", countryHint: "Puerto Rico" },
+  { id: "564262272", name: "Álvaro Díaz", genre: "Urbano Latino", countryHint: "Puerto Rico" },
+  { id: "1107001918", name: "Rauw Alejandro", genre: "Urbano Latino", countryHint: "Puerto Rico" },
   { id: "894446060", name: "Myke Towers", genre: "Urbano Latino", countryHint: "Puerto Rico" },
 ];
 
 const COUNTRY_CODES = [
-  { code: "PR", rss: "us" },
-  { code: "CO", rss: "co" },
-  { code: "MX", rss: "mx" },
-  { code: "US", rss: "us" },
-  { code: "ES", rss: "es" },
-  { code: "AR", rss: "ar" },
-  { code: "BR", rss: "br" },
-  { code: "DO", rss: "do" },
+  { code: "VE", rss: "ve", skipRss: true, seeds: ["Rawayana", "Danny Ocean", "Alleh", "Lasso"] },
+  { code: "CO", rss: "co", seeds: ["Feid", "KAROL G", "Blessd"] },
+  { code: "MX", rss: "mx", seeds: ["Peso Pluma", "Fuerza Regida", "Carin León"] },
+  { code: "PR", rss: "us", seeds: ["Bad Bunny", "Rauw Alejandro", "Álvaro Díaz"] },
+  { code: "AR", rss: "ar", seeds: ["Duki", "Bizarrap", "Emilia"] },
+  { code: "DO", rss: "do", seeds: ["El Alfa", "Romeo Santos"] },
+  { code: "CL", rss: "cl", seeds: ["Cris Mj", "FloyyMenor"] },
+  { code: "PE", rss: "pe", seeds: ["cumbia peruana"] },
+  { code: "EC", rss: "ec", seeds: ["ecuador musica"] },
+  { code: "PA", rss: "pa", seeds: ["Sech", "Boza"] },
+  { code: "CU", rss: "cu", skipRss: true, seeds: ["salsa cuba", "Gente de Zona"] },
+  { code: "BR", rss: "br", seeds: ["Anitta", "Matuê"] },
+  { code: "ES", rss: "es", seeds: ["Quevedo", "Rosalía"] },
+  { code: "US", rss: "us", seeds: ["latin hits"] },
 ];
 
 function upscale(url, size = 600) {
@@ -46,6 +61,7 @@ function detectFormat(title = "", trackCount) {
 async function fetchJson(url) {
   const res = await fetch(url, {
     headers: { "User-Agent": "MY-MUSIC-CatalogSync/1.0" },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
   return res.json();
@@ -95,123 +111,164 @@ async function fetchArtistPhoto(name) {
 async function main() {
   console.log("Synchronizing MY MUSIC real catalog snapshot...");
 
-  const featuredArtists = await Promise.all(
-    FEATURED_ARTISTS.map(async (artist) => ({
+  const featuredArtists = [];
+  for (const artist of FEATURED_ARTISTS) {
+    featuredArtists.push({
       ...artist,
       photoUrl: await fetchArtistPhoto(artist.name),
       source: "curated",
-    }))
-  );
+    });
+  }
 
   const countryHighlights = {};
   for (const country of COUNTRY_CODES) {
     let albums = [];
     let tracks = [];
-    try {
-      const rssAlbums = await fetchJson(
-        `https://rss.applemarketingtools.com/api/v2/${country.rss}/music/most-played/12/albums.json`
-      );
-      albums = (rssAlbums.feed?.results || []).map((r) => ({
-        id: String(r.id),
-        title: r.name,
-        artistName: r.artistName,
-        artistId: r.artistId,
-        artworkUrl: upscale(r.artworkUrl100, 600),
-        releaseDate: r.releaseDate,
-        genre: r.genres?.[0]?.name,
-        format: detectFormat(r.name),
-        appleMusicUrl: r.url,
-        source: "apple-rss",
-      }));
-    } catch (err) {
-      console.warn(`RSS albums fallback for ${country.code}:`, err.message);
-    }
+    let isOfficialChart = false;
+    let providerLabel = "Apple Marketing Tools RSS + iTunes";
 
-    try {
-      const rssSongs = await fetchJson(
-        `https://rss.applemarketingtools.com/api/v2/${country.rss}/music/most-played/12/songs.json`
-      );
-      const songIds = (rssSongs.feed?.results || []).map((s) => s.id).filter(Boolean).slice(0, 12).join(",");
-      if (songIds) {
-        const lookup = await fetchJson(`https://itunes.apple.com/lookup?id=${songIds}&country=${country.rss}`);
-        tracks = (lookup.results || [])
-          .filter((r) => r.wrapperType === "track")
-          .map((t) => ({
-            id: String(t.trackId),
-            title: t.trackName,
-            artistName: t.artistName,
-            artistId: t.artistId ? String(t.artistId) : undefined,
-            albumId: t.collectionId ? String(t.collectionId) : undefined,
-            albumTitle: t.collectionName,
-            artworkUrl: upscale(t.artworkUrl100, 600),
-            previewUrl: t.previewUrl,
-            durationSec: t.trackTimeMillis ? Math.round(t.trackTimeMillis / 1000) : 180,
-            releaseDate: t.releaseDate,
-            genre: t.primaryGenreName,
-            explicit: t.trackExplicitness === "explicit",
-            appleMusicUrl: t.trackViewUrl || t.collectionViewUrl,
-            source: "itunes",
-          }));
-      }
-    } catch (err) {
-      console.warn(`RSS songs fallback for ${country.code}:`, err.message);
-    }
-
-    if (albums.length === 0 || tracks.length === 0) {
+    if (!country.skipRss) {
       try {
-        const fallbackQuery =
-          country.code === "PR"
-            ? "bad bunny rauw alvaro diaz"
-            : country.code === "CO"
-              ? "feid karol g colombia"
-              : "top hits music";
-        const [albRes, trkRes] = await Promise.all([
-          albums.length === 0
-            ? fetchJson(`https://itunes.apple.com/search?term=${encodeURIComponent(fallbackQuery)}&entity=album&media=music&limit=12&country=${country.rss}`)
-            : Promise.resolve(null),
-          tracks.length === 0
-            ? fetchJson(`https://itunes.apple.com/search?term=${encodeURIComponent(fallbackQuery)}&entity=song&media=music&limit=12&country=${country.rss}`)
-            : Promise.resolve(null),
-        ]);
-        if (albRes) {
-          albums = (albRes.results || []).map((item) => ({
-            id: String(item.collectionId),
-            title: item.collectionName,
-            artistName: item.artistName,
-            artistId: item.artistId ? String(item.artistId) : undefined,
-            artworkUrl: upscale(item.artworkUrl100, 600),
-            releaseDate: item.releaseDate,
-            genre: item.primaryGenreName,
-            trackCount: item.trackCount,
-            format: detectFormat(item.collectionName, item.trackCount),
-            appleMusicUrl: item.collectionViewUrl,
-            source: "itunes",
-          }));
+        const rssAlbums = await fetchJson(
+          `https://rss.applemarketingtools.com/api/v2/${country.rss}/music/most-played/12/albums.json`
+        );
+        albums = (rssAlbums.feed?.results || []).map((r) => ({
+          id: String(r.id),
+          title: r.name,
+          artistName: r.artistName,
+          artistId: r.artistId,
+          artworkUrl: upscale(r.artworkUrl100, 600),
+          releaseDate: r.releaseDate,
+          genre: r.genres?.[0]?.name,
+          format: detectFormat(r.name),
+          appleMusicUrl: r.url,
+          externalUrl: r.url,
+          source: "apple-rss",
+        }));
+        if (albums.length > 0 && country.code !== "PR") {
+          isOfficialChart = true;
         }
-        if (trkRes) {
-          tracks = (trkRes.results || []).map((t) => ({
-            id: String(t.trackId),
-            title: t.trackName,
-            artistName: t.artistName,
-            artistId: t.artistId ? String(t.artistId) : undefined,
-            albumId: t.collectionId ? String(t.collectionId) : undefined,
-            albumTitle: t.collectionName,
-            artworkUrl: upscale(t.artworkUrl100, 600),
-            previewUrl: t.previewUrl,
-            durationSec: t.trackTimeMillis ? Math.round(t.trackTimeMillis / 1000) : 180,
-            releaseDate: t.releaseDate,
-            genre: t.primaryGenreName,
-            explicit: t.trackExplicitness === "explicit",
-            appleMusicUrl: t.trackViewUrl || t.collectionViewUrl,
-            source: "itunes",
-          }));
+      } catch (err) {
+        console.warn(`RSS albums fallback for ${country.code}:`, err.message);
+      }
+
+      try {
+        const rssSongs = await fetchJson(
+          `https://rss.applemarketingtools.com/api/v2/${country.rss}/music/most-played/12/songs.json`
+        );
+        const songIds = (rssSongs.feed?.results || []).map((s) => s.id).filter(Boolean).slice(0, 12).join(",");
+        if (songIds) {
+          const lookup = await fetchJson(`https://itunes.apple.com/lookup?id=${songIds}&country=${country.rss}`);
+          tracks = (lookup.results || [])
+            .filter((r) => r.wrapperType === "track")
+            .map((t) => ({
+              id: String(t.trackId),
+              title: t.trackName,
+              artistName: t.artistName,
+              artistId: t.artistId ? String(t.artistId) : undefined,
+              albumId: t.collectionId ? String(t.collectionId) : undefined,
+              albumTitle: t.collectionName,
+              artworkUrl: upscale(t.artworkUrl100, 600),
+              previewUrl: t.previewUrl,
+              downloadAllowed: false,
+              licenseName: "Vista previa oficial 30s (Apple / iTunes)",
+              isFullStream: false,
+              durationSec: t.trackTimeMillis ? Math.round(t.trackTimeMillis / 1000) : 180,
+              releaseDate: t.releaseDate,
+              genre: t.primaryGenreName,
+              explicit: t.trackExplicitness === "explicit",
+              appleMusicUrl: t.trackViewUrl || t.collectionViewUrl,
+              externalUrl: t.trackViewUrl || t.collectionViewUrl,
+              source: "itunes",
+            }));
+          if (tracks.length > 0 && country.code !== "PR") {
+            isOfficialChart = true;
+          }
+        }
+      } catch (err) {
+        console.warn(`RSS songs fallback for ${country.code}:`, err.message);
+      }
+    }
+
+    if (country.code === "VE" || country.code === "CU" || country.code === "PR" || albums.length === 0 || tracks.length === 0) {
+      try {
+        const searchCountry =
+          country.code === "VE" || country.code === "CU" ? "us" : country.rss;
+        const seedBatches = await Promise.all(
+          country.seeds.slice(0, 3).map(async (seed) => {
+            const [albRes, trkRes] = await Promise.all([
+              albums.length === 0 || country.code === "VE" || country.code === "PR"
+                ? fetchJson(`https://itunes.apple.com/search?term=${encodeURIComponent(seed)}&entity=album&media=music&limit=6&country=${searchCountry}`)
+                : Promise.resolve(null),
+              tracks.length === 0 || country.code === "VE" || country.code === "PR"
+                ? fetchJson(`https://itunes.apple.com/search?term=${encodeURIComponent(seed)}&entity=song&media=music&limit=6&country=${searchCountry}`)
+                : Promise.resolve(null),
+            ]);
+            return { albRes, trkRes };
+          })
+        );
+
+        const fallbackAlbums = [];
+        const fallbackTracks = [];
+        for (const { albRes, trkRes } of seedBatches) {
+          if (albRes) {
+            for (const item of albRes.results || []) {
+              fallbackAlbums.push({
+                id: String(item.collectionId),
+                title: item.collectionName,
+                artistName: item.artistName,
+                artistId: item.artistId ? String(item.artistId) : undefined,
+                artworkUrl: upscale(item.artworkUrl100, 600),
+                releaseDate: item.releaseDate,
+                genre: item.primaryGenreName,
+                trackCount: item.trackCount,
+                format: detectFormat(item.collectionName, item.trackCount),
+                appleMusicUrl: item.collectionViewUrl,
+                externalUrl: item.collectionViewUrl,
+                source: "itunes",
+              });
+            }
+          }
+          if (trkRes) {
+            for (const t of trkRes.results || []) {
+              fallbackTracks.push({
+                id: String(t.trackId),
+                title: t.trackName,
+                artistName: t.artistName,
+                artistId: t.artistId ? String(t.artistId) : undefined,
+                albumId: t.collectionId ? String(t.collectionId) : undefined,
+                albumTitle: t.collectionName,
+                artworkUrl: upscale(t.artworkUrl100, 600),
+                previewUrl: t.previewUrl,
+                downloadAllowed: false,
+                licenseName: "Vista previa oficial 30s (Apple / iTunes)",
+                isFullStream: false,
+                durationSec: t.trackTimeMillis ? Math.round(t.trackTimeMillis / 1000) : 180,
+                releaseDate: t.releaseDate,
+                genre: t.primaryGenreName,
+                explicit: t.trackExplicitness === "explicit",
+                appleMusicUrl: t.trackViewUrl || t.collectionViewUrl,
+                externalUrl: t.trackViewUrl || t.collectionViewUrl,
+                source: "itunes",
+              });
+            }
+          }
+        }
+        if (fallbackAlbums.length) {
+          albums = [...fallbackAlbums, ...albums].filter((a, i, arr) => arr.findIndex((x) => x.id === a.id) === i).slice(0, 14);
+        }
+        if (fallbackTracks.length) {
+          tracks = [...fallbackTracks, ...tracks].filter((t, i, arr) => arr.findIndex((x) => x.id === t.id) === i).slice(0, 14);
+        }
+        if (!isOfficialChart) {
+          providerLabel = "Descubrimiento por escena (iTunes)";
         }
       } catch (err) {
         console.warn(`Fallback failed for ${country.code}:`, err.message);
       }
     }
 
-    countryHighlights[country.code] = { albums, tracks };
+    countryHighlights[country.code] = { albums, tracks, isOfficialChart, providerLabel };
   }
 
   // Radar releases for initial followed artists
@@ -248,6 +305,7 @@ async function main() {
             format: detectFormat(item.collectionName, item.trackCount),
             explicit: item.collectionExplicitness === "explicit",
             appleMusicUrl: item.collectionViewUrl,
+            externalUrl: item.collectionViewUrl,
             source: "itunes",
           },
         });
@@ -263,10 +321,11 @@ async function main() {
     return tb - ta;
   });
 
-  const usAlbums = countryHighlights.US?.albums || [];
-  const mxAlbums = countryHighlights.MX?.albums || [];
+  const veAlbums = countryHighlights.VE?.albums || [];
   const coAlbums = countryHighlights.CO?.albums || [];
-  const allRecent = [...radarReleases.map((r) => r.album), ...usAlbums, ...coAlbums, ...mxAlbums]
+  const mxAlbums = countryHighlights.MX?.albums || [];
+  const usAlbums = countryHighlights.US?.albums || [];
+  const allRecent = [...veAlbums, ...coAlbums, ...mxAlbums, ...radarReleases.map((r) => r.album), ...usAlbums]
     .filter((a, idx, arr) => arr.findIndex((x) => x.id === a.id) === idx)
     .sort((a, b) => {
       const ta = a.releaseDate ? new Date(a.releaseDate).getTime() : 0;
@@ -274,13 +333,21 @@ async function main() {
       return tb - ta;
     });
 
+  const latinTracks = [
+    ...(countryHighlights.VE?.tracks || []),
+    ...(countryHighlights.CO?.tracks || []),
+    ...(countryHighlights.MX?.tracks || []),
+  ]
+    .filter((t, idx, arr) => arr.findIndex((x) => x.id === t.id) === idx)
+    .slice(0, 12);
+
   const snapshot = {
     updatedAt: new Date().toISOString(),
-    source: "Apple Marketing Tools RSS + iTunes Search + Deezer Artist Photos",
+    source: "Apple Marketing Tools RSS + iTunes Search + Wikipedia/Deezer Artist Photos",
     featuredArtists,
     newReleases: allRecent.slice(0, 16),
-    popularAlbums: usAlbums.slice(0, 14),
-    popularTracks: countryHighlights.US?.tracks || [],
+    popularAlbums: [...coAlbums.slice(0, 5), ...mxAlbums.slice(0, 5), ...usAlbums.slice(0, 4)],
+    popularTracks: latinTracks.length > 0 ? latinTracks : countryHighlights.US?.tracks || [],
     radarReleases: radarReleases.slice(0, 24),
     countryHighlights,
   };

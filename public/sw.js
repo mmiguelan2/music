@@ -1,4 +1,4 @@
-const APP_VERSION = "2026.12.01.1";
+const APP_VERSION = "2026.12.02.2";
 const SHELL_CACHE = `my-music-shell-${APP_VERSION}`;
 const CATALOG_CACHE = "my-music-catalog-v1";
 
@@ -6,7 +6,8 @@ const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/assets/icon.svg",
+  "/assets/logo-ve.png",
+  "/assets/icon-180.png",
   "/assets/icon-192.png",
   "/assets/icon-512.png",
 ];
@@ -59,8 +60,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Only cache same-origin app shell & build assets
-  if (url.origin !== self.location.origin) return;
+  // Only cache same-origin app shell & build assets (never intercept /offline-audio/)
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/offline-audio/")) return;
 
   // Network-first for HTML navigation so code deploys are picked up immediately
   if (event.request.mode === "navigate") {

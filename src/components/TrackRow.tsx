@@ -1,7 +1,8 @@
 import React from "react";
-import { Heart, ListPlus, Pause, Play, Plus } from "lucide-react";
+import { CheckCircle2, Download, Heart, ListPlus, Pause, Play, Plus } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { formatDuration } from "../services/catalogApi";
+import { canDownloadTrackOffline } from "../services/offlineStore";
 import type { Track } from "../types/music";
 
 interface TrackRowProps {
@@ -29,13 +30,36 @@ export const TrackRow: React.FC<TrackRowProps> = ({
     addToQueue,
     setPlaylistPickerTrack,
     openArtist,
+    isTrackOffline,
+    downloadTrackOffline,
+    deleteOfflineTrack,
   } = useApp();
 
   const isCurrent = currentTrack?.id === track.id;
   const fav = isFavorite(track.id);
-  const fullMode =
+  const offlineSaved = isTrackOffline(track.id);
+  const downloadable = canDownloadTrackOffline(track);
+
+  const isMusicKitFull =
     (isCurrent && playbackMode === "musickit") ||
-    (musicKitStatus === "authorized" && track.source !== "deezer");
+    (musicKitStatus === "authorized" &&
+      (track.source === "itunes" || track.source === "apple-rss"));
+  const isStreamFull = Boolean(track.streamUrl && track.isFullStream);
+  const fullMode = isMusicKitFull || isStreamFull || offlineSaved;
+
+  const badgeText = offlineSaved
+    ? "Offline"
+    : isMusicKitFull
+      ? "Completa"
+      : isStreamFull
+        ? track.source === "jamendo"
+          ? "CC · Jamendo"
+          : "Stream · Audius"
+        : track.previewUrl
+          ? track.source === "deezer"
+            ? "Preview 30s · DZ"
+            : "Preview 30s"
+          : "Fuente oficial";
 
   const handlePlay = () => {
     if (isCurrent) {
@@ -111,12 +135,38 @@ export const TrackRow: React.FC<TrackRowProps> = ({
       </div>
 
       <span className={`playback-badge ${fullMode ? "full" : "preview"}`}>
-        {fullMode ? "Completa" : track.previewUrl ? "Preview 30s" : "Apple Music"}
+        {badgeText}
       </span>
 
       <span className="track-duration">{formatDuration(track.durationSec)}</span>
 
       <div className="track-actions">
+        <button
+          type="button"
+          className={`icon-btn ${offlineSaved ? "active" : ""}`}
+          style={{ width: 32, height: 32, opacity: downloadable || offlineSaved ? 1 : 0.45 }}
+          aria-label={
+            offlineSaved
+              ? "Quitar descarga offline"
+              : downloadable
+                ? "Descargar offline (licencia permitida)"
+                : "Información de descarga offline"
+          }
+          title={
+            offlineSaved
+              ? "Guardada offline"
+              : downloadable
+                ? "Descargar offline autorizado"
+                : "Descarga no disponible por licencia del proveedor"
+          }
+          onClick={() =>
+            void (offlineSaved
+              ? deleteOfflineTrack(track.id)
+              : downloadTrackOffline(track))
+          }
+        >
+          {offlineSaved ? <CheckCircle2 size={14} /> : <Download size={14} />}
+        </button>
         <button
           type="button"
           className={`icon-btn ${fav ? "active" : ""}`}

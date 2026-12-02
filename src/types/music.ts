@@ -1,6 +1,13 @@
 export type ReleaseFormat = "album" | "ep" | "single";
 
-export type PlaybackSourceMode = "preview" | "musickit";
+export type PlaybackSourceMode = "preview" | "musickit" | "authorized-stream";
+
+export type MusicSourceProvider =
+  | "itunes"
+  | "deezer"
+  | "apple-rss"
+  | "audius"
+  | "jamendo";
 
 export interface Track {
   id: string;
@@ -11,14 +18,21 @@ export interface Track {
   albumTitle?: string;
   artworkUrl: string;
   previewUrl?: string;
+  streamUrl?: string;
+  downloadUrl?: string;
+  downloadAllowed?: boolean;
+  licenseName?: string;
+  isFullStream?: boolean;
   durationSec: number;
   releaseDate?: string;
   genre?: string;
+  countryCode?: string;
   explicit?: boolean;
   trackNumber?: number;
   appleMusicUrl?: string;
   deezerUrl?: string;
-  source: "itunes" | "deezer" | "apple-rss";
+  externalUrl?: string;
+  source: MusicSourceProvider;
 }
 
 export interface Album {
@@ -33,7 +47,8 @@ export interface Album {
   format: ReleaseFormat;
   explicit?: boolean;
   appleMusicUrl?: string;
-  source: "itunes" | "deezer" | "apple-rss";
+  externalUrl?: string;
+  source: MusicSourceProvider;
 }
 
 export interface Artist {
@@ -43,9 +58,10 @@ export interface Artist {
   genre?: string;
   countryHint?: string;
   appleMusicUrl?: string;
+  externalUrl?: string;
   deezerId?: string;
   followersCount?: number;
-  source: "itunes" | "deezer" | "curated";
+  source: MusicSourceProvider | "curated";
 }
 
 export interface ArtistDetail {
@@ -54,6 +70,11 @@ export interface ArtistDetail {
   topTracks: Track[];
   albums: Album[];
   epsAndSingles: Album[];
+  musicBrainzInfo?: {
+    country?: string;
+    disambiguation?: string;
+    tags?: string[];
+  };
 }
 
 export interface AlbumDetail {
@@ -84,12 +105,20 @@ export interface HistoryEntry {
   playedAt: string;
 }
 
+export interface OfflineTrackRecord {
+  track: Track;
+  savedAt: string;
+  licenseName: string;
+  attribution: string;
+}
+
 export interface LibraryState {
   favorites: Track[];
   followedArtists: Artist[];
   savedAlbums: Album[];
   playlists: Playlist[];
   history: HistoryEntry[];
+  offlineTracks?: OfflineTrackRecord[];
   lastRadarSeenAt?: string;
 }
 
@@ -109,6 +138,31 @@ export interface CountryDefinition {
   name: string;
   regionLabel: string;
   accentQuery: string;
+  priorityLatin?: boolean;
+}
+
+export interface CountryChartsResult {
+  albums: Album[];
+  tracks: Track[];
+  providerLabel: string;
+  isOfficialChart: boolean;
+  updatedAt: string;
+}
+
+export interface ProviderStatusEntry {
+  ok: boolean;
+  count: number;
+  note?: string;
+}
+
+export interface MultiSearchResponse {
+  artists: Artist[];
+  tracks: Track[];
+  albums: Album[];
+  eps: Album[];
+  singles: Album[];
+  providerStatus: Record<string, ProviderStatusEntry>;
+  updatedAt: string;
 }
 
 export type DjMoodId =
@@ -151,7 +205,15 @@ export interface CatalogSnapshot {
   popularAlbums: Album[];
   popularTracks: Track[];
   radarReleases: RadarRelease[];
-  countryHighlights: Record<string, { albums: Album[]; tracks: Track[] }>;
+  countryHighlights: Record<
+    string,
+    {
+      albums: Album[];
+      tracks: Track[];
+      providerLabel?: string;
+      isOfficialChart?: boolean;
+    }
+  >;
 }
 
 export interface AuthUserProfile {
@@ -160,4 +222,5 @@ export interface AuthUserProfile {
   displayName: string | null;
   photoURL: string | null;
   isAdmin: boolean;
+  isInvited: boolean;
 }

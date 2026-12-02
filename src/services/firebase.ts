@@ -4,16 +4,17 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   signInWithPopup,
   signOut,
-  updateProfile,
   type Auth,
   type User,
 } from "firebase/auth";
 import {
+  collection,
+  deleteDoc,
   doc,
   getDoc,
+  getDocs,
   getFirestore,
   setDoc,
   type Firestore,
@@ -29,15 +30,16 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID as string | undefined,
 };
 
-const ADMIN_EMAIL = (
-  (import.meta.env.VITE_ADMIN_EMAIL as string | undefined) || ""
-)
-  .trim()
-  .toLowerCase();
-
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
+
+export interface InviteRecord {
+  id: string;
+  type: "uid" | "email";
+  note?: string;
+  invitedAt?: string;
+}
 
 export function isFirebaseConfigured(): boolean {
   return Boolean(
@@ -58,18 +60,60 @@ function ensureFirebase(): { auth: Auth; db: Firestore } | null {
   return auth && db ? { auth, db } : null;
 }
 
-async function resolveIsAdmin(user: User, firestore: Firestore): Promise<boolean> {
+/**
+ * Resolves admin and invitation membership strictly against Firebase Auth claims
+ * and Firestore documents (admins/{email}, members/{uid}, invites/{email}).
+ * Never trusts client VITE_* variables or localStorage for authorization.
+ */
+export async function resolveUserAuthorization(
+  user: User,
+  firestore: Firestore,
+  checkDocExists?: (col: string, id: string) => Promise<boolean>
+): Promise<{ isAdmin: boolean; isInvited: boolean }> {
+  const existsIn =
+    checkDocExists ||
+    (async (col: string, id: string) => {
+      const snap = await getDoc(doc(firestore, col, id));
+      return snap.exists();
+    });
+
   const email = (user.email || "").trim().toLowerCase();
-  if (ADMIN_EMAIL && email === ADMIN_EMAIL) return true;
-  if (!email) return false;
+  let isAdmin = false;
+
   try {
     const token = await user.getIdTokenResult();
-    if (token.claims.admin === true) return true;
-    const adminSnap = await getDoc(doc(firestore, "admins", email));
-    return adminSnap.exists();
+    if (token.claims.admin === true) {
+      isAdmin = true;
+    } else if (email) {
+      isAdmin = await existsIn("admins", email);
+    }
   } catch {
-    return false;
+    isAdmin = false;
   }
+
+  if (isAdmin) {
+    return { isAdmin: true, isInvited: true };
+  }
+
+  try {
+    if (await existsIn("members", user.uid)) {
+      return { isAdmin: false, isInvited: true };
+    }
+  } catch {
+    // Continue to verified email invite check
+  }
+
+  if (email && user.emailVerified) {
+    try {
+      if (await existsIn("invites", email)) {
+        return { isAdmin: false, isInvited: true };
+      }
+    } catch {
+      // Not invited
+    }
+  }
+
+  return { isAdmin: false, isInvited: false };
 }
 
 export function subscribeAuth(
@@ -85,13 +129,14 @@ export function subscribeAuth(
       callback(null);
       return;
     }
-    const isAdmin = await resolveIsAdmin(user, services.db);
+    const { isAdmin, isInvited } = await resolveUserAuthorization(user, services.db);
     callback({
       uid: user.uid,
       email: user.email,
       displayName: user.displayName,
       photoURL: user.photoURL,
       isAdmin,
+      isInvited,
     });
   });
 }
@@ -99,7 +144,7 @@ export function subscribeAuth(
 export async function signInWithGoogle(): Promise<void> {
   const services = ensureFirebase();
   if (!services) {
-    throw new Error("Firebase para MY MUSIC aún no está configurado en .env.");
+    throw new Error("Firebase para MY MUSIC aún no está configurado.");
   }
   const provider = new GoogleAuthProvider();
   await signInWithPopup(services.auth, provider);
@@ -108,28 +153,9 @@ export async function signInWithGoogle(): Promise<void> {
 export async function signInWithEmail(email: string, password: string): Promise<void> {
   const services = ensureFirebase();
   if (!services) {
-    throw new Error("Firebase para MY MUSIC aún no está configurado en .env.");
+    throw new Error("Firebase para MY MUSIC aún no está configurado.");
   }
   await signInWithEmailAndPassword(services.auth, email.trim(), password);
-}
-
-export async function signUpWithEmail(
-  name: string,
-  email: string,
-  password: string
-): Promise<void> {
-  const services = ensureFirebase();
-  if (!services) {
-    throw new Error("Firebase para MY MUSIC aún no está configurado en .env.");
-  }
-  const cred = await createUserWithEmailAndPassword(
-    services.auth,
-    email.trim(),
-    password
-  );
-  if (name.trim()) {
-    await updateProfile(cred.user, { displayName: name.trim() });
-  }
 }
 
 export async function signOutAccount(): Promise<void> {
@@ -157,4 +183,58 @@ export async function saveCloudLibrary(uid: string, state: LibraryState): Promis
     },
     { merge: true }
   );
+}
+
+export async function inviteMemberByUid(uid: string, note?: string): Promise<void> {
+  const services = ensureFirebase();
+  if (!services) throw new Error("Firebase no configurado.");
+  const cleanUid = uid.trim();
+  if (!cleanUid) throw new Error("Ingresa un UID válido.");
+  await setDoc(doc(services.db, "members", cleanUid), {
+    uid: cleanUid,
+    note: note?.trim() || "Invitado aprobado",
+    invitedAt: new Date().toISOString(),
+  });
+}
+
+export async function inviteMemberByEmail(email: string, note?: string): Promise<void> {
+  const services = ensureFirebase();
+  if (!services) throw new Error("Firebase no configurado.");
+  const cleanEmail = email.trim().toLowerCase();
+  if (!cleanEmail || !cleanEmail.includes("@")) {
+    throw new Error("Ingresa un correo válido.");
+  }
+  await setDoc(doc(services.db, "invites", cleanEmail), {
+    email: cleanEmail,
+    note: note?.trim() || "Invitación por correo",
+    invitedAt: new Date().toISOString(),
+  });
+}
+
+export async function revokeInviteRecord(
+  id: string,
+  type: "uid" | "email"
+): Promise<void> {
+  const services = ensureFirebase();
+  if (!services) return;
+  await deleteDoc(doc(services.db, type === "uid" ? "members" : "invites", id));
+}
+
+export async function listInvitedRecords(): Promise<InviteRecord[]> {
+  const services = ensureFirebase();
+  if (!services) return [];
+  const [membersSnap, invitesSnap] = await Promise.all([
+    getDocs(collection(services.db, "members")),
+    getDocs(collection(services.db, "invites")),
+  ]);
+  const out: InviteRecord[] = [];
+  membersSnap.forEach((d) => {
+    const data = d.data() as { note?: string; invitedAt?: string };
+    out.push({ id: d.id, type: "uid", note: data.note, invitedAt: data.invitedAt });
+  });
+  invitesSnap.forEach((d) => {
+    const data = d.data() as { note?: string; invitedAt?: string };
+    out.push({ id: d.id, type: "email", note: data.note, invitedAt: data.invitedAt });
+  });
+  return out;
 }

@@ -52,7 +52,7 @@ export const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
     >
       <div className="artist-avatar">
         {photo ? (
-          <img src={photo} alt={artist.name} loading="lazy" onError={handleImageError} />
+          <img src={photo} alt={artist.name} onError={handleImageError} />
         ) : (
           <span className="artist-initials">{initials || "M"}</span>
         )}

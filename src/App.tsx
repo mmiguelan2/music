@@ -4,6 +4,8 @@ import {
   Disc3,
   Home,
   Library,
+  Lock,
+  LogOut,
   RefreshCw,
   Search,
   User,
@@ -16,6 +18,7 @@ import {
 } from "./components/DetailModals";
 import { PlayerBar } from "./components/PlayerBar";
 import { AppProvider, useApp, type NavTab } from "./context/AppContext";
+import { signOutAccount } from "./services/firebase";
 import { DjView } from "./views/DjView";
 import { ExploreView } from "./views/ExploreView";
 import { HomeView } from "./views/HomeView";
@@ -34,6 +37,25 @@ const NAV_ITEMS: Array<{
   { id: "dj", label: "Mi DJ", icon: Disc3 },
 ];
 
+const BrandLogo: React.FC = () => (
+  <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+    <img
+      src="/assets/logo-ve.png"
+      alt="Logo VE MY MUSIC"
+      style={{
+        width: 30,
+        height: 30,
+        borderRadius: 8,
+        objectFit: "cover",
+        border: "1px solid var(--border-strong)",
+      }}
+    />
+    <span>
+      MY MUSIC<span>.</span>
+    </span>
+  </span>
+);
+
 const AppShell: React.FC = () => {
   const {
     activeTab,
@@ -45,6 +67,56 @@ const AppShell: React.FC = () => {
     swUpdateReady,
     applySwUpdate,
   } = useApp();
+
+  // Invite-only gate: authenticated users not authorized in members/{uid} or invites/{email} are blocked
+  if (user && !user.isInvited) {
+    return (
+      <div
+        className="app-shell"
+        style={{
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 24,
+        }}
+      >
+        <div className="panel" style={{ maxWidth: 460, width: "100%", padding: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+            <img
+              src="/assets/logo-ve.png"
+              alt="Logo VE MY MUSIC"
+              style={{ width: 40, height: 40, borderRadius: 10 }}
+            />
+            <div>
+              <p className="eyebrow" style={{ margin: 0 }}>
+                MY MUSIC · PRIVADO
+              </p>
+              <h1 style={{ margin: 0, fontSize: 22 }}>Acceso solo por invitación</h1>
+            </div>
+          </div>
+          <p style={{ color: "var(--text-secondary)", fontSize: 13.5, lineHeight: 1.6 }}>
+            Tu cuenta (<strong>{user.email || user.uid}</strong>) inició sesión en Firebase,
+            pero aún no figura en la lista de invitados aprobados por el administrador.
+          </p>
+          <p style={{ color: "var(--text-tertiary)", fontSize: 12, lineHeight: 1.5 }}>
+            Solicita al administrador que autorice tu correo o UID (<code>{user.uid}</code>)
+            para habilitar tu biblioteca privada y funciones completas.
+          </p>
+          <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
+            <button
+              type="button"
+              className="pill-btn primary"
+              onClick={() => void signOutAccount()}
+            >
+              <LogOut size={14} /> Cerrar sesión
+            </button>
+            <span className="playback-badge preview" style={{ alignSelf: "center" }}>
+              <Lock size={12} /> Invitación requerida
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="app-shell">
@@ -59,7 +131,7 @@ const AppShell: React.FC = () => {
               setActiveTab("home");
             }}
           >
-            MY MUSIC<span>.</span>
+            <BrandLogo />
           </a>
 
           <nav className="sidebar-nav">
@@ -85,7 +157,7 @@ const AppShell: React.FC = () => {
           <p style={{ margin: "0 0 10px", fontSize: 12, color: "var(--text-secondary)" }}>
             {musicKitStatus === "authorized"
               ? "Apple MusicKit activo (pistas completas)"
-              : "Vistas previas legales de 30s"}
+              : "Previews 30s + Streams autorizados (Audius/Jamendo)"}
           </p>
           <button
             type="button"
@@ -94,7 +166,7 @@ const AppShell: React.FC = () => {
             onClick={() => setAuthModalOpen(true)}
           >
             <User size={13} />
-            {user ? user.displayName || "Mi cuenta" : "Cuenta y Apple Music"}
+            {user ? user.displayName || user.email || "Mi cuenta" : "Acceso e invitaciones"}
           </button>
         </div>
       </aside>
@@ -110,7 +182,7 @@ const AppShell: React.FC = () => {
               setActiveTab("home");
             }}
           >
-            MY MUSIC<span>.</span>
+            <BrandLogo />
           </a>
 
           <div />
@@ -134,7 +206,7 @@ const AppShell: React.FC = () => {
               <User size={14} />
               <span>
                 {user
-                  ? user.displayName || "Cuenta"
+                  ? user.displayName || "Invitado"
                   : musicKitStatus === "authorized"
                     ? "Apple Music"
                     : "Cuenta"}

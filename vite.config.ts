@@ -24,6 +24,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/deezer/, ""),
       },
+      "/api/audius": {
+        target: "https://api.audius.co/v1",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/audius/, ""),
+      },
       "/api/musicbrainz": {
         target: "https://musicbrainz.org/ws/2",
         changeOrigin: true,
@@ -52,6 +57,11 @@ export default defineConfig({
         target: "https://api.deezer.com",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/deezer/, ""),
+      },
+      "/api/audius": {
+        target: "https://api.audius.co/v1",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/audius/, ""),
       },
       "/api/musicbrainz": {
         target: "https://musicbrainz.org/ws/2",

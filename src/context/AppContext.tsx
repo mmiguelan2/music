@@ -26,6 +26,11 @@ import {
   mergeLibraries,
   saveLocalLibrary,
 } from "../services/libraryStore";
+import {
+  getOfflineAudioUrl,
+  removeTrackOffline,
+  saveTrackOfflineAuthorized,
+} from "../services/offlineStore";
 import type {
   Album,
   Artist,
@@ -43,6 +48,9 @@ interface AppContextValue {
   // Navigation
   activeTab: NavTab;
   setActiveTab: (tab: NavTab) => void;
+  requestedCountryCode: string | null;
+  openExploreCountry: (code: string) => void;
+  clearRequestedCountry: () => void;
   selectedAlbum: Album | null;
   openAlbum: (album: Album) => void;
   closeAlbum: () => void;
@@ -88,6 +96,9 @@ interface AppContextValue {
   removeTrackFromPlaylist: (playlistId: string, trackId: string) => void;
   markRadarSeen: () => void;
   clearHistory: () => void;
+  isTrackOffline: (trackId: string) => boolean;
+  downloadTrackOffline: (track: Track) => Promise<void>;
+  deleteOfflineTrack: (trackId: string) => Promise<void>;
 
   // Modals & UI feedback
   playlistPickerTrack: Track | null;
@@ -108,6 +119,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeTab, setActiveTab] = useState<NavTab>("home");
+  const [requestedCountryCode, setRequestedCountryCode] = useState<string | null>(null);
   const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null);
   const [selectedArtist, setSelectedArtist] = useState<{
     name: string;
@@ -149,13 +161,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }, 3200);
   }, []);
 
-  // Persist library locally & sync to Firestore when signed in
+  // Persist library locally & sync to Firestore only for invited members
   const updateLibrary = useCallback(
     (updater: (prev: LibraryState) => LibraryState) => {
       setLibrary((prev) => {
         const next = updater(prev);
         saveLocalLibrary(next);
-        if (user) {
+        if (user?.isInvited) {
           void saveCloudLibrary(user.uid, next).catch(() => {});
         }
         return next;
@@ -169,11 +181,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     void initMusicKit().then(setMusicKitStatus);
   }, []);
 
-  // Init Firebase Auth listener & merge cloud library
+  // Init Firebase Auth listener & merge cloud library only if invited
   useEffect(() => {
     const unsub = subscribeAuth(async (profile) => {
       setUser(profile);
-      if (profile) {
+      if (profile && profile.isInvited) {
         try {
           const remote = await loadCloudLibrary(profile.uid);
           if (remote) {
@@ -294,8 +306,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
       }
 
+      // 0. Offline legally cached audio (Audius / Jamendo permitted downloads)
+      const offlineUrl = await getOfflineAudioUrl(track.id);
+      if (offlineUrl) {
+        setPlaybackMode("authorized-stream");
+        setDuration(track.durationSec || 180);
+        audio.src = offlineUrl;
+        try {
+          await audio.play();
+          setIsPlaying(true);
+          return;
+        } catch {
+          setIsPlaying(false);
+          return;
+        }
+      }
+
       // 1. Authorized full-track playback via Apple MusicKit JS
-      if (musicKitStatus === "authorized" && track.source !== "deezer") {
+      if (
+        musicKitStatus === "authorized" &&
+        (track.source === "itunes" || track.source === "apple-rss")
+      ) {
         try {
           const started = await playFullTrackWithMusicKit(track.id);
           if (started) {
@@ -309,11 +340,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       }
 
-      // 2. Legal 30-second audio preview via iTunes / Deezer
+      // 2. Authorized full-length open stream (Audius / Jamendo)
+      if (track.streamUrl && track.isFullStream) {
+        setPlaybackMode("authorized-stream");
+        setDuration(track.durationSec || 180);
+        audio.src = track.streamUrl;
+        try {
+          await audio.play();
+          setIsPlaying(true);
+        } catch {
+          setIsPlaying(false);
+          showToast("Toca reproducir nuevamente para iniciar el stream autorizado.");
+        }
+        return;
+      }
+
+      // 3. Legal 30-second audio preview via iTunes / Deezer
       if (!track.previewUrl) {
         setPlaybackMode("preview");
         setIsPlaying(false);
-        showToast("Esta pista no incluye vista previa de audio. Puedes abrirla en Apple Music.");
+        showToast("Esta pista no incluye audio reproducible aquí. Puedes abrirla en su fuente oficial.");
         return;
       }
 
@@ -627,6 +673,43 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast("Historial limpiado");
   }, [showToast, updateLibrary]);
 
+  const isTrackOffline = useCallback(
+    (trackId: string) =>
+      Boolean(library.offlineTracks?.some((entry) => entry.track.id === trackId)),
+    [library.offlineTracks]
+  );
+
+  const downloadTrackOffline = useCallback(
+    async (track: Track) => {
+      try {
+        const record = await saveTrackOfflineAuthorized(track);
+        updateLibrary((prev) => ({
+          ...prev,
+          offlineTracks: [
+            record,
+            ...(prev.offlineTracks || []).filter((e) => e.track.id !== track.id),
+          ],
+        }));
+        showToast(`Guardada offline (${record.licenseName}): ${track.title}`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : "Descarga offline no permitida.");
+      }
+    },
+    [showToast, updateLibrary]
+  );
+
+  const deleteOfflineTrack = useCallback(
+    async (trackId: string) => {
+      await removeTrackOffline(trackId);
+      updateLibrary((prev) => ({
+        ...prev,
+        offlineTracks: (prev.offlineTracks || []).filter((e) => e.track.id !== trackId),
+      }));
+      showToast("Pista eliminada del almacenamiento offline.");
+    },
+    [showToast, updateLibrary]
+  );
+
   const openAlbum = useCallback((album: Album) => {
     setSelectedArtist(null);
     setSelectedAlbum(album);
@@ -641,10 +724,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const closeArtist = useCallback(() => setSelectedArtist(null), []);
 
+  const openExploreCountry = useCallback((code: string) => {
+    setRequestedCountryCode(code);
+    setActiveTab("explore");
+  }, []);
+
+  const clearRequestedCountry = useCallback(() => setRequestedCountryCode(null), []);
+
   const value = useMemo<AppContextValue>(
     () => ({
       activeTab,
       setActiveTab,
+      requestedCountryCode,
+      openExploreCountry,
+      clearRequestedCountry,
       selectedAlbum,
       openAlbum,
       closeAlbum,
@@ -686,6 +779,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       removeTrackFromPlaylist,
       markRadarSeen,
       clearHistory,
+      isTrackOffline,
+      downloadTrackOffline,
+      deleteOfflineTrack,
       playlistPickerTrack,
       setPlaylistPickerTrack,
       authModalOpen,
@@ -699,6 +795,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }),
     [
       activeTab,
+      requestedCountryCode,
+      openExploreCountry,
+      clearRequestedCountry,
       selectedAlbum,
       openAlbum,
       closeAlbum,
@@ -739,6 +838,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       removeTrackFromPlaylist,
       markRadarSeen,
       clearHistory,
+      isTrackOffline,
+      downloadTrackOffline,
+      deleteOfflineTrack,
       playlistPickerTrack,
       authModalOpen,
       toastMessage,

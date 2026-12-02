@@ -1,20 +1,51 @@
 import React, { useEffect, useState } from "react";
-import { Search as SearchIcon } from "lucide-react";
+import { RefreshCw, Search as SearchIcon } from "lucide-react";
 import { AlbumCard } from "../components/AlbumCard";
 import { ArtistCard } from "../components/ArtistCard";
 import { TrackRow } from "../components/TrackRow";
-import { searchCatalog } from "../services/catalogApi";
-import type { Album, Artist, Track } from "../types/music";
+import { COUNTRIES, GENRES } from "../data/taxonomy";
+import { formatTimestamp, searchCatalog } from "../services/catalogApi";
+import type {
+  Album,
+  Artist,
+  MusicSourceProvider,
+  ProviderStatusEntry,
+  Track,
+} from "../types/music";
 
 type SearchFilter = "all" | "artists" | "tracks" | "albums" | "eps" | "singles";
+type ProviderFilter = "all" | Exclude<MusicSourceProvider, "apple-rss">;
 
-const QUICK_ARTISTS = ["Bad Bunny", "Álvaro Díaz", "Fuerza Regida", "Rauw Alejandro", "Feid"];
+const QUICK_ARTISTS = [
+  "Rawayana",
+  "Danny Ocean",
+  "Feid",
+  "Peso Pluma",
+  "Bad Bunny",
+  "Álvaro Díaz",
+  "Fuerza Regida",
+];
+
+const PROVIDERS_UI: Array<{ id: ProviderFilter; label: string }> = [
+  { id: "all", label: "Todos los proveedores" },
+  { id: "itunes", label: "Apple / iTunes" },
+  { id: "deezer", label: "Deezer" },
+  { id: "audius", label: "Audius (streams completos)" },
+  { id: "jamendo", label: "Jamendo (CC)" },
+];
 
 export const SearchView: React.FC = () => {
   const [query, setQuery] = useState("Bad Bunny");
   const [submittedQuery, setSubmittedQuery] = useState("Bad Bunny");
   const [filter, setFilter] = useState<SearchFilter>("all");
+  const [providerFilter, setProviderFilter] = useState<ProviderFilter>("all");
+  const [countryFilter, setCountryFilter] = useState<string>("VE");
+  const [genreFilter, setGenreFilter] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<string>("");
+  const [providerStatus, setProviderStatus] = useState<
+    Record<string, ProviderStatusEntry>
+  >({});
 
   const [artists, setArtists] = useState<Artist[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -22,27 +53,43 @@ export const SearchView: React.FC = () => {
   const [eps, setEps] = useState<Album[]>([]);
   const [singles, setSingles] = useState<Album[]>([]);
 
-  useEffect(() => {
-    let active = true;
-    const term = submittedQuery.trim();
-    if (!term) return;
+  const executeSearch = async (forceRefresh = false) => {
+    const baseTerm = submittedQuery.trim();
+    if (!baseTerm) return;
+    const effectiveTerm = genreFilter
+      ? `${baseTerm} ${GENRES.find((g) => g.id === genreFilter)?.name || ""}`.trim()
+      : baseTerm;
+
+    const selectedCountry = COUNTRIES.find((c) => c.code === countryFilter);
+    const storefront =
+      !selectedCountry || selectedCountry.rssCode === "ve" || selectedCountry.rssCode === "cu"
+        ? "us"
+        : selectedCountry.rssCode;
+
     setLoading(true);
-    void searchCatalog(term, { limit: 24 })
-      .then((res) => {
-        if (!active) return;
-        setArtists(res.artists);
-        setTracks(res.tracks);
-        setAlbums(res.albums);
-        setEps(res.eps);
-        setSingles(res.singles);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+    try {
+      const res = await searchCatalog(effectiveTerm, {
+        country: storefront,
+        limit: 24,
+        provider: providerFilter,
+        forceRefresh,
       });
-    return () => {
-      active = false;
-    };
-  }, [submittedQuery]);
+      setArtists(res.artists);
+      setTracks(res.tracks);
+      setAlbums(res.albums);
+      setEps(res.eps);
+      setSingles(res.singles);
+      setProviderStatus(res.providerStatus);
+      setUpdatedAt(res.updatedAt);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void executeSearch(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submittedQuery, providerFilter, countryFilter, genreFilter]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,8 +112,13 @@ export const SearchView: React.FC = () => {
   return (
     <div className="page-container">
       <header className="page-header">
-        <p className="eyebrow">BUSCAR EN EL CATÁLOGO</p>
+        <p className="eyebrow">BÚSQUEDA MULTIFUENTE · RESULTADOS UNIFICADOS</p>
         <h1 className="page-title">Encuentra cualquier lanzamiento.</h1>
+        <p className="page-subtitle">
+          Consulta simultánea en Apple/iTunes, Deezer, Audius y Jamendo (cuando está
+          configurado). Ningún proveedor cubre el 100% de los artistas; cada pista
+          muestra su fuente y disponibilidad real.
+        </p>
       </header>
 
       <form onSubmit={handleSubmit} className="search-box">
@@ -83,7 +135,7 @@ export const SearchView: React.FC = () => {
         </button>
       </form>
 
-      {/* Quick Filters preserved from initial ZIP + expanded */}
+      {/* Quick Seeds */}
       <div className="chips-row" aria-label="Búsquedas rápidas">
         {QUICK_ARTISTS.map((name) => (
           <button
@@ -99,6 +151,91 @@ export const SearchView: React.FC = () => {
           </button>
         ))}
       </div>
+
+      {/* Country, Genre & Refresh Filters */}
+      <div
+        style={{
+          display: "flex",
+          gap: 10,
+          flexWrap: "wrap",
+          alignItems: "center",
+          marginBottom: 10,
+        }}
+      >
+        <select
+          className="field-select"
+          style={{ width: "auto", minWidth: 160 }}
+          aria-label="Filtrar por país"
+          value={countryFilter}
+          onChange={(e) => setCountryFilter(e.target.value)}
+        >
+          {COUNTRIES.map((c) => (
+            <option key={c.code} value={c.code}>
+              País / Storefront: {c.name}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="field-select"
+          style={{ width: "auto", minWidth: 180 }}
+          aria-label="Filtrar por género"
+          value={genreFilter}
+          onChange={(e) => setGenreFilter(e.target.value)}
+        >
+          <option value="">Todos los géneros</option>
+          {GENRES.map((g) => (
+            <option key={g.id} value={g.id}>
+              Género: {g.name}
+            </option>
+          ))}
+        </select>
+
+        <button
+          type="button"
+          className="pill-btn"
+          onClick={() => void executeSearch(true)}
+          disabled={loading}
+        >
+          <RefreshCw size={13} /> Refrescar
+        </button>
+
+        {updatedAt && (
+          <span style={{ fontSize: 11.5, color: "var(--text-tertiary)" }}>
+            Actualizado: {formatTimestamp(updatedAt)}
+          </span>
+        )}
+      </div>
+
+      {/* Provider Filter */}
+      <div className="chips-row" aria-label="Filtrar por proveedor">
+        {PROVIDERS_UI.map((prov) => (
+          <button
+            key={prov.id}
+            type="button"
+            className={`chip ${providerFilter === prov.id ? "active" : ""}`}
+            onClick={() => setProviderFilter(prov.id)}
+          >
+            {prov.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Live Provider Status */}
+      {Object.keys(providerStatus).length > 0 && (
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+          {Object.entries(providerStatus).map(([name, st]) => (
+            <span
+              key={name}
+              className={`playback-badge ${st.ok ? "full" : "preview"}`}
+              title={st.note}
+            >
+              {name.toUpperCase()}: {st.ok ? `${st.count} res.` : "sin respuesta"}
+              {st.note ? ` · ${st.note}` : ""}
+            </span>
+          ))}
+        </div>
+      )}
 
       {/* Category Filter Tabs */}
       <div className="chips-row" role="tablist" aria-label="Tipo de resultado">
@@ -145,7 +282,7 @@ export const SearchView: React.FC = () => {
                 <h2>Canciones</h2>
               </div>
               <div className="track-list">
-                {(filter === "all" ? tracks.slice(0, 8) : tracks).map((track, idx) => (
+                {(filter === "all" ? tracks.slice(0, 10) : tracks).map((track, idx) => (
                   <TrackRow
                     key={track.id}
                     track={track}
@@ -202,7 +339,8 @@ export const SearchView: React.FC = () => {
             eps.length === 0 &&
             singles.length === 0 && (
               <p className="page-subtitle" style={{ marginTop: 28 }}>
-                No encontramos resultados para “{submittedQuery}”. Prueba otro artista o título.
+                No encontramos resultados para “{submittedQuery}”. Prueba otro artista o
+                cambia el filtro de proveedor.
               </p>
             )}
         </>

@@ -7,6 +7,7 @@ import {
   Play,
   Plus,
   Shield,
+  Trash2,
   UserCheck,
   UserPlus,
   X,
@@ -19,10 +20,14 @@ import {
   formatReleaseDate,
 } from "../services/catalogApi";
 import {
+  inviteMemberByEmail,
+  inviteMemberByUid,
+  listInvitedRecords,
+  revokeInviteRecord,
   signInWithEmail,
   signInWithGoogle,
   signOutAccount,
-  signUpWithEmail,
+  type InviteRecord,
 } from "../services/firebase";
 import type { AlbumDetail, ArtistDetail } from "../types/music";
 import { AlbumCard } from "./AlbumCard";
@@ -279,10 +284,18 @@ export const ArtistDetailModal: React.FC = () => {
             )}
           </div>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <p className="eyebrow">ARTISTA · {artist.genre || "CATÁLOGO OFICIAL"}</p>
+            <p className="eyebrow">
+              ARTISTA · {artist.genre || "CATÁLOGO OFICIAL"}
+              {artist.countryHint ? ` · ${artist.countryHint}` : ""}
+            </p>
             <h2 style={{ margin: 0, fontSize: 28, fontWeight: 800, letterSpacing: -0.8 }}>
               {artist.name}
             </h2>
+            {detail?.musicBrainzInfo?.tags && detail.musicBrainzInfo.tags.length > 0 && (
+              <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--text-secondary)" }}>
+                MusicBrainz: {detail.musicBrainzInfo.tags.join(" · ")}
+              </p>
+            )}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
               <button
                 type="button"
@@ -469,11 +482,23 @@ export const AuthModal: React.FC = () => {
     logoutAppleMusic,
     showToast,
   } = useApp();
-  const [mode, setMode] = useState<"login" | "signup">("login");
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Admin invitation manager state
+  const [inviteTarget, setInviteTarget] = useState("");
+  const [inviteNote, setInviteNote] = useState("");
+  const [inviteType, setInviteType] = useState<"email" | "uid">("email");
+  const [invites, setInvites] = useState<InviteRecord[]>([]);
+  const [invitesBusy, setInvitesBusy] = useState(false);
+
+  useEffect(() => {
+    if (!authModalOpen || !user?.isAdmin) return;
+    void listInvitedRecords()
+      .then(setInvites)
+      .catch(() => {});
+  }, [authModalOpen, user?.isAdmin]);
 
   if (!authModalOpen) return null;
 
@@ -481,13 +506,8 @@ export const AuthModal: React.FC = () => {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "login") {
-        await signInWithEmail(email, password);
-        showToast("Sesión iniciada en MY MUSIC.");
-      } else {
-        await signUpWithEmail(name, email, password);
-        showToast("Cuenta creada en MY MUSIC.");
-      }
+      await signInWithEmail(email, password);
+      showToast("Sesión iniciada. Verificando invitación...");
       setAuthModalOpen(false);
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Error al autenticar");
@@ -500,12 +520,45 @@ export const AuthModal: React.FC = () => {
     setBusy(true);
     try {
       await signInWithGoogle();
-      showToast("Conectado con Google");
+      showToast("Cuenta verificada con Google");
       setAuthModalOpen(false);
     } catch (err) {
       showToast(err instanceof Error ? err.message : "No se pudo conectar con Google");
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleAddInvite = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inviteTarget.trim()) return;
+    setInvitesBusy(true);
+    try {
+      if (inviteType === "email") {
+        await inviteMemberByEmail(inviteTarget, inviteNote);
+      } else {
+        await inviteMemberByUid(inviteTarget, inviteNote);
+      }
+      setInviteTarget("");
+      setInviteNote("");
+      const updated = await listInvitedRecords();
+      setInvites(updated);
+      showToast("Invitación autorizada en Firestore.");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "No se pudo guardar la invitación");
+    } finally {
+      setInvitesBusy(false);
+    }
+  };
+
+  const handleRevokeInvite = async (rec: InviteRecord) => {
+    setInvitesBusy(true);
+    try {
+      await revokeInviteRecord(rec.id, rec.type);
+      setInvites((prev) => prev.filter((item) => !(item.id === rec.id && item.type === rec.type)));
+      showToast("Invitación revocada.");
+    } finally {
+      setInvitesBusy(false);
     }
   };
 
@@ -516,7 +569,7 @@ export const AuthModal: React.FC = () => {
         if (e.target === e.currentTarget) setAuthModalOpen(false);
       }}
     >
-      <div className="modal-sheet" style={{ maxWidth: 460 }}>
+      <div className="modal-sheet" style={{ maxWidth: 490 }}>
         <div
           style={{
             display: "flex",
@@ -547,7 +600,7 @@ export const AuthModal: React.FC = () => {
               ? "Apple Music conectado: reproducción completa habilitada."
               : musicKitStatus === "needs_login"
                 ? "MusicKit listo: inicia sesión con tu cuenta de Apple Music para pistas completas."
-                : "Modo actual: vistas previas oficiales de 30s. Agrega VITE_MUSICKIT_DEVELOPER_TOKEN para activar reproducción completa."}
+                : "Modo actual: vistas previas oficiales de 30s + streams autorizados (Audius/Jamendo). Agrega VITE_MUSICKIT_DEVELOPER_TOKEN para Apple Music completo."}
           </p>
           {musicKitStatus === "authorized" ? (
             <button
@@ -570,67 +623,123 @@ export const AuthModal: React.FC = () => {
 
         {/* Firebase Account */}
         {user ? (
-          <div className="panel" style={{ padding: 16 }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: 12,
-              }}
-            >
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 15 }}>
-                  {user.displayName || user.email}
+          <>
+            <div className="panel" style={{ padding: 16, marginBottom: user.isAdmin ? 16 : 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: 12,
+                  gap: 10,
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 700, fontSize: 15 }}>
+                    {user.displayName || user.email}
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                    {user.email} · UID: <code>{user.uid.slice(0, 10)}…</code>
+                  </div>
                 </div>
-                <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
-                  {user.email}
-                </div>
-              </div>
-              {user.isAdmin && (
                 <span className="playback-badge full">
-                  <Shield size={11} /> Administrador
+                  <Shield size={11} /> {user.isAdmin ? "Administrador" : "Invitado aprobado"}
                 </span>
-              )}
-            </div>
-            <button
-              type="button"
-              className="pill-btn"
-              onClick={() => void signOutAccount()}
-            >
-              <LogOut size={14} /> Cerrar sesión
-            </button>
-          </div>
-        ) : firebaseConfigured ? (
-          <form onSubmit={handleSubmit} className="panel" style={{ padding: 16 }}>
-            <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+              </div>
               <button
                 type="button"
-                className={`chip ${mode === "login" ? "active" : ""}`}
-                onClick={() => setMode("login")}
+                className="pill-btn"
+                onClick={() => void signOutAccount()}
               >
-                Iniciar sesión
-              </button>
-              <button
-                type="button"
-                className={`chip ${mode === "signup" ? "active" : ""}`}
-                onClick={() => setMode("signup")}
-              >
-                Crear cuenta
+                <LogOut size={14} /> Cerrar sesión
               </button>
             </div>
 
-            {mode === "signup" && (
-              <div style={{ marginBottom: 10 }}>
-                <label className="field-label">Nombre</label>
-                <input
-                  className="field-input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Tu nombre"
-                />
+            {user.isAdmin && (
+              <div className="panel" style={{ padding: 16 }}>
+                <p className="eyebrow">PANEL DE INVITACIONES (SOLO ADMINISTRADOR)</p>
+                <form onSubmit={handleAddInvite} style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 12 }}>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <button
+                      type="button"
+                      className={`chip ${inviteType === "email" ? "active" : ""}`}
+                      onClick={() => setInviteType("email")}
+                    >
+                      Por correo
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip ${inviteType === "uid" ? "active" : ""}`}
+                      onClick={() => setInviteType("uid")}
+                    >
+                      Por UID
+                    </button>
+                  </div>
+                  <input
+                    className="field-input"
+                    value={inviteTarget}
+                    onChange={(e) => setInviteTarget(e.target.value)}
+                    placeholder={inviteType === "email" ? "correo@invitado.com" : "UID de Firebase"}
+                  />
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <input
+                      className="field-input"
+                      value={inviteNote}
+                      onChange={(e) => setInviteNote(e.target.value)}
+                      placeholder="Nota opcional (ej. Amigo)"
+                    />
+                    <button type="submit" className="pill-btn primary" disabled={invitesBusy}>
+                      Autorizar
+                    </button>
+                  </div>
+                </form>
+
+                {invites.length > 0 && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    {invites.map((rec) => (
+                      <div
+                        key={`${rec.type}-${rec.id}`}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          padding: "6px 10px",
+                          borderRadius: 8,
+                          background: "rgba(255,255,255,0.03)",
+                          fontSize: 12,
+                        }}
+                      >
+                        <div>
+                          <strong>{rec.id}</strong>{" "}
+                          <span style={{ color: "var(--text-tertiary)" }}>
+                            ({rec.type.toUpperCase()}) {rec.note ? `· ${rec.note}` : ""}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          style={{ width: 28, height: 28 }}
+                          onClick={() => void handleRevokeInvite(rec)}
+                          aria-label={`Revocar ${rec.id}`}
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
+          </>
+        ) : firebaseConfigured ? (
+          <form onSubmit={handleSubmit} className="panel" style={{ padding: 16 }}>
+            <div style={{ marginBottom: 14 }}>
+              <p className="eyebrow">ACCESO SOLO POR INVITACIÓN</p>
+              <p style={{ margin: 0, fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.55 }}>
+                MY MUSIC es de acceso privado sin registro público. Ingresa con una cuenta
+                previamente autorizada por el administrador.
+              </p>
+            </div>
 
             <div style={{ marginBottom: 10 }}>
               <label className="field-label">Correo</label>
@@ -659,7 +768,7 @@ export const AuthModal: React.FC = () => {
 
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <button type="submit" className="pill-btn primary" disabled={busy}>
-                {mode === "login" ? "Entrar" : "Registrarme"}
+                Iniciar sesión
               </button>
               <button
                 type="button"
@@ -675,11 +784,9 @@ export const AuthModal: React.FC = () => {
           <div className="panel" style={{ padding: 16 }}>
             <p className="eyebrow">SINCRONIZACIÓN EN LA NUBE</p>
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.55 }}>
-              Tu biblioteca, favoritos, listas e historial funcionan de inmediato en este
-              dispositivo. Para sincronizar en la nube y activar el rol de administrador
-              principal, configura las variables <code>VITE_FIREBASE_*</code> del proyecto
-              Firebase independiente de MY MUSIC en tu archivo <code>.env</code> y en
-              Cloudflare Pages.
+              Tu biblioteca funciona localmente en este dispositivo. Configura{" "}
+              <code>VITE_FIREBASE_*</code> del proyecto independiente de MY MUSIC para activar
+              acceso por invitación y sincronización en la nube.
             </p>
           </div>
         )}
