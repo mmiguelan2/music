@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T23:53:45.847Z",
+  "updatedAt": "2026-12-20T05:05:13.271Z",
   "source": "Apple Marketing Tools RSS + iTunes Search + Wikipedia/Deezer Artist Photos",
   "featuredArtists": [
     {
@@ -302,6 +302,20 @@
       "source": "apple-rss"
     },
     {
+      "id": "6830289713",
+      "title": "carita linda ;) - Single",
+      "artistName": "Alleh",
+      "artistId": "1644755393",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/cf/06/e1cf0624-83c7-e68a-c529-b0e5a11f8732/196874962398.jpg/600x600bb.jpg",
+      "releaseDate": "2026-11-06T08:00:00Z",
+      "genre": "Pop Latino",
+      "trackCount": 1,
+      "format": "single",
+      "appleMusicUrl": "https://music.apple.com/us/album/carita-linda-single/6830289713?uo=4",
+      "externalUrl": "https://music.apple.com/us/album/carita-linda-single/6830289713?uo=4",
+      "source": "itunes"
+    },
+    {
       "id": "6825004152",
       "title": "Olimpo - Single",
       "artistName": "Neton Vega & Fuerza Regida",
@@ -315,19 +329,6 @@
       "appleMusicUrl": "https://music.apple.com/us/album/olimpo-single/6825004152?uo=4",
       "externalUrl": "https://music.apple.com/us/album/olimpo-single/6825004152?uo=4",
       "source": "itunes"
-    },
-    {
-      "id": "6818554554",
-      "title": "No Hay Ángeles Aquí",
-      "artistName": "Victor Mendivil",
-      "artistId": "1713474161",
-      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a6/d8/31/a6d831af-322c-57e3-a470-5acc23dd84c1/1963625067621_cover.jpg/600x600bb.jpg",
-      "releaseDate": "2026-10-22",
-      "genre": "Música latina",
-      "format": "album",
-      "appleMusicUrl": "https://music.apple.com/mx/album/no-hay-%C3%A1ngeles-aqu%C3%AD/6818554554",
-      "externalUrl": "https://music.apple.com/mx/album/no-hay-%C3%A1ngeles-aqu%C3%AD/6818554554",
-      "source": "apple-rss"
     }
   ],
   "popularAlbums": [
@@ -384,29 +385,16 @@
       "source": "apple-rss"
     },
     {
-      "id": "6843848490",
-      "title": "Rich & Broke",
-      "artistName": "Luar La L",
-      "artistId": "1447304177",
-      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/c2/26/22c226e9-e8f1-48ea-5ad6-a1512bc5d3b5/1200220597079.jpg/600x600bb.jpg",
-      "releaseDate": "2026-12-17",
+      "id": "6830438487",
+      "title": "CUANDO SEA GRANDE",
+      "artistName": "Alleh",
+      "artistId": "1644755393",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/be/4d/36be4d07-145c-f740-9655-075e986d1905/196874962947.jpg/600x600bb.jpg",
+      "releaseDate": "2026-12-01",
       "genre": "Música",
       "format": "album",
-      "appleMusicUrl": "https://music.apple.com/co/album/rich-broke/6843848490",
-      "externalUrl": "https://music.apple.com/co/album/rich-broke/6843848490",
-      "source": "apple-rss"
-    },
-    {
-      "id": "6847771721",
-      "title": "EL GREEN PRINT: La Saga (Disc 3) - BABYXXITA MOR - EP",
-      "artistName": "Feid & Álvaro Díaz",
-      "artistId": "194502100",
-      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/d4/64/23d4642a-b0ad-54c0-7787-c10221989781/26UM1IM59696.rgb.jpg/600x600bb.jpg",
-      "releaseDate": "2026-12-18",
-      "genre": "Música",
-      "format": "ep",
-      "appleMusicUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
-      "externalUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
+      "appleMusicUrl": "https://music.apple.com/co/album/cuando-sea-grande/6830438487",
+      "externalUrl": "https://music.apple.com/co/album/cuando-sea-grande/6830438487",
       "source": "apple-rss"
     },
     {
@@ -423,6 +411,19 @@
       "source": "apple-rss"
     },
     {
+      "id": "6847771721",
+      "title": "EL GREEN PRINT: La Saga (Disc 3) - BABYXXITA MOR - EP",
+      "artistName": "Feid & Álvaro Díaz",
+      "artistId": "194502100",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/d4/64/23d4642a-b0ad-54c0-7787-c10221989781/26UM1IM59696.rgb.jpg/600x600bb.jpg",
+      "releaseDate": "2026-12-18",
+      "genre": "Música",
+      "format": "ep",
+      "appleMusicUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
+      "externalUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
+      "source": "apple-rss"
+    },
+    {
       "id": "6818554554",
       "title": "No Hay Ángeles Aquí",
       "artistName": "Victor Mendivil",
@@ -436,19 +437,6 @@
       "source": "apple-rss"
     },
     {
-      "id": "6839341139",
-      "title": "Real Hasta La Muerte II",
-      "artistName": "Anuel AA",
-      "artistId": "996166916",
-      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
-      "releaseDate": "2026-11-26",
-      "genre": "Música",
-      "format": "album",
-      "appleMusicUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
-      "externalUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
-      "source": "apple-rss"
-    },
-    {
       "id": "6830348828",
       "title": "ATRAVESAO",
       "artistName": "Rey Quinto",
@@ -459,6 +447,19 @@
       "format": "album",
       "appleMusicUrl": "https://music.apple.com/mx/album/atravesao/6830348828",
       "externalUrl": "https://music.apple.com/mx/album/atravesao/6830348828",
+      "source": "apple-rss"
+    },
+    {
+      "id": "6839341139",
+      "title": "Real Hasta La Muerte II",
+      "artistName": "Anuel AA",
+      "artistId": "996166916",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
+      "releaseDate": "2026-11-26",
+      "genre": "Música",
+      "format": "album",
+      "appleMusicUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
+      "externalUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
       "source": "apple-rss"
     },
     {
@@ -501,16 +502,16 @@
       "source": "apple-rss"
     },
     {
-      "id": "6834596383",
-      "title": "everything i said i am. / everything she said she is.",
-      "artistName": "YFN Lucci",
-      "artistId": "957498371",
-      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/600x600bb.jpg",
-      "releaseDate": "2026-11-20",
-      "genre": "Hip-Hop/Rap",
+      "id": "1889992111",
+      "title": "you seem pretty sad for a girl so in love",
+      "artistName": "Olivia Rodrigo",
+      "artistId": "979458609",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/600x600bb.jpg",
+      "releaseDate": "2026-06-12",
+      "genre": "Pop",
       "format": "album",
-      "appleMusicUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
-      "externalUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
+      "appleMusicUrl": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
+      "externalUrl": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
       "source": "apple-rss"
     }
   ],
@@ -1000,6 +1001,28 @@
       }
     },
     {
+      "id": "1656860278",
+      "artistName": "Fuerza Regida & Grupo Frontera",
+      "isRecent": false,
+      "isUnseen": false,
+      "daysAgo": 1480,
+      "album": {
+        "id": "1656860278",
+        "title": "911 (En Vivo) - Single",
+        "artistName": "Fuerza Regida & Grupo Frontera",
+        "artistId": "1275690475",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ac/4a/31/ac4a31fb-7e25-3cf6-e192-89068a8bd315/196589713261.jpg/600x600bb.jpg",
+        "releaseDate": "2022-11-30T08:00:00Z",
+        "genre": "Música Mexicana",
+        "trackCount": 1,
+        "format": "single",
+        "explicit": false,
+        "appleMusicUrl": "https://music.apple.com/us/album/911-en-vivo-single/1656860278?uo=4",
+        "externalUrl": "https://music.apple.com/us/album/911-en-vivo-single/1656860278?uo=4",
+        "source": "itunes"
+      }
+    },
+    {
       "id": "1646460426",
       "artistName": "Álvaro Díaz",
       "isRecent": false,
@@ -1262,28 +1285,6 @@
         "externalUrl": "https://music.apple.com/us/album/un-dia-one-day-single/1523100098?uo=4",
         "source": "itunes"
       }
-    },
-    {
-      "id": "1521700429",
-      "artistName": "Álvaro Díaz, Cazzu & Caleb Calloway",
-      "isRecent": false,
-      "isUnseen": false,
-      "daysAgo": 2353,
-      "album": {
-        "id": "1521700429",
-        "title": "Deportivo - Single",
-        "artistName": "Álvaro Díaz, Cazzu & Caleb Calloway",
-        "artistId": "7044841",
-        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6f/1a/86/6f1a8649-a31e-cd6a-110b-f27038890f6a/20UMGIM40058.rgb.jpg/600x600bb.jpg",
-        "releaseDate": "2020-07-10T07:00:00Z",
-        "genre": "Urbano latino",
-        "trackCount": 1,
-        "format": "single",
-        "explicit": false,
-        "appleMusicUrl": "https://music.apple.com/us/album/deportivo-single/1521700429?uo=4",
-        "externalUrl": "https://music.apple.com/us/album/deportivo-single/1521700429?uo=4",
-        "source": "itunes"
-      }
     }
   ],
   "countryHighlights": {
@@ -1388,6 +1389,20 @@
           "source": "itunes"
         },
         {
+          "id": "1455553642",
+          "title": "54+1",
+          "artistName": "Danny Ocean",
+          "artistId": "1248515752",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0f/ab/eb/0fabeb71-8f9b-55da-8a24-248f7a510871/190296877360.jpg/600x600bb.jpg",
+          "releaseDate": "2019-03-22T07:00:00Z",
+          "genre": "Pop Latino",
+          "trackCount": 13,
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/us/album/54-1/1455553642?uo=4",
+          "externalUrl": "https://music.apple.com/us/album/54-1/1455553642?uo=4",
+          "source": "itunes"
+        },
+        {
           "id": "1420213251",
           "title": "Epa Wei - Single",
           "artistName": "Danny Ocean",
@@ -1444,20 +1459,6 @@
           "source": "itunes"
         },
         {
-          "id": "1248515751",
-          "title": "Baby I Won't - Single",
-          "artistName": "Danny Ocean",
-          "artistId": "1248515752",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/72/42/4e/72424e16-1126-52c6-c1bb-978d309320c0/190296949616.jpg/600x600bb.jpg",
-          "releaseDate": "2017-06-15T07:00:00Z",
-          "genre": "Pop Latino",
-          "trackCount": 1,
-          "format": "single",
-          "appleMusicUrl": "https://music.apple.com/us/album/baby-i-wont-single/1248515751?uo=4",
-          "externalUrl": "https://music.apple.com/us/album/baby-i-wont-single/1248515751?uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "6830438487",
           "title": "CUANDO SEA GRANDE",
           "artistName": "Alleh",
@@ -1472,17 +1473,17 @@
           "source": "itunes"
         },
         {
-          "id": "6830397424",
-          "title": "amoureux - Single",
+          "id": "6830289713",
+          "title": "carita linda ;) - Single",
           "artistName": "Alleh",
           "artistId": "1644755393",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/16/18/1d161859-e6b0-c810-1297-b1576f254186/196874963364.jpg/600x600bb.jpg",
-          "releaseDate": "2026-06-17T07:00:00Z",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/cf/06/e1cf0624-83c7-e68a-c529-b0e5a11f8732/196874962398.jpg/600x600bb.jpg",
+          "releaseDate": "2026-11-06T08:00:00Z",
           "genre": "Pop Latino",
           "trackCount": 1,
           "format": "single",
-          "appleMusicUrl": "https://music.apple.com/us/album/amoureux-single/6830397424?uo=4",
-          "externalUrl": "https://music.apple.com/us/album/amoureux-single/6830397424?uo=4",
+          "appleMusicUrl": "https://music.apple.com/us/album/carita-linda-single/6830289713?uo=4",
+          "externalUrl": "https://music.apple.com/us/album/carita-linda-single/6830289713?uo=4",
           "source": "itunes"
         }
       ],
@@ -1826,6 +1827,19 @@
           "source": "apple-rss"
         },
         {
+          "id": "6830438487",
+          "title": "CUANDO SEA GRANDE",
+          "artistName": "Alleh",
+          "artistId": "1644755393",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/be/4d/36be4d07-145c-f740-9655-075e986d1905/196874962947.jpg/600x600bb.jpg",
+          "releaseDate": "2026-12-01",
+          "genre": "Música",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/co/album/cuando-sea-grande/6830438487",
+          "externalUrl": "https://music.apple.com/co/album/cuando-sea-grande/6830438487",
+          "source": "apple-rss"
+        },
+        {
           "id": "6843848490",
           "title": "Rich & Broke",
           "artistName": "Luar La L",
@@ -1839,16 +1853,15 @@
           "source": "apple-rss"
         },
         {
-          "id": "6830438487",
-          "title": "CUANDO SEA GRANDE",
-          "artistName": "Alleh",
-          "artistId": "1644755393",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/be/4d/36be4d07-145c-f740-9655-075e986d1905/196874962947.jpg/600x600bb.jpg",
-          "releaseDate": "2026-12-01",
+          "id": "1443297723",
+          "title": "La Mejor Música de Diciembre, Vol. 1",
+          "artistName": "Various Artists",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9f/34/8d/9f348dff-a630-c153-a770-d58d8cbd83c0/780381008498.jpg/600x600bb.jpg",
+          "releaseDate": "2014-11-25",
           "genre": "Música",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/co/album/cuando-sea-grande/6830438487",
-          "externalUrl": "https://music.apple.com/co/album/cuando-sea-grande/6830438487",
+          "appleMusicUrl": "https://music.apple.com/co/album/la-mejor-m%C3%BAsica-de-diciembre-vol-1/1443297723",
+          "externalUrl": "https://music.apple.com/co/album/la-mejor-m%C3%BAsica-de-diciembre-vol-1/1443297723",
           "source": "apple-rss"
         },
         {
@@ -1875,18 +1888,6 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/co/album/un-verano-sin-ti/1622045624",
           "externalUrl": "https://music.apple.com/co/album/un-verano-sin-ti/1622045624",
-          "source": "apple-rss"
-        },
-        {
-          "id": "1443297723",
-          "title": "La Mejor Música de Diciembre, Vol. 1",
-          "artistName": "Various Artists",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9f/34/8d/9f348dff-a630-c153-a770-d58d8cbd83c0/780381008498.jpg/600x600bb.jpg",
-          "releaseDate": "2014-11-25",
-          "genre": "Música",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/co/album/la-mejor-m%C3%BAsica-de-diciembre-vol-1/1443297723",
-          "externalUrl": "https://music.apple.com/co/album/la-mejor-m%C3%BAsica-de-diciembre-vol-1/1443297723",
           "source": "apple-rss"
         },
         {
@@ -1971,6 +1972,26 @@
           "source": "itunes"
         },
         {
+          "id": "6796864754",
+          "title": "BbY WOW",
+          "artistName": "KAROL G, Judeline & rusowsky",
+          "artistId": "290814601",
+          "albumId": "6796864741",
+          "albumTitle": "NO ME ARREPIENTO DE SENTIR TANTO",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/66/b2/2b66b26c-ab23-faa1-c4ee-06fa2cce8f76/26UM1IM00558.rgb.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/08/da/f308da3d-00cc-7682-7be9-87cb882f4ea5/mzaf_129115212197250565.plus.aac.p.m4a",
+          "downloadAllowed": false,
+          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
+          "isFullStream": false,
+          "durationSec": 226,
+          "releaseDate": "2026-08-05T12:00:00Z",
+          "genre": "Urbano latino",
+          "explicit": false,
+          "appleMusicUrl": "https://music.apple.com/co/album/bby-wow/6796864741?i=6796864754&uo=4",
+          "externalUrl": "https://music.apple.com/co/album/bby-wow/6796864741?i=6796864754&uo=4",
+          "source": "itunes"
+        },
+        {
           "id": "6847771729",
           "title": "GS2 VOL 2",
           "artistName": "Feid & Álvaro Díaz",
@@ -2011,23 +2032,23 @@
           "source": "itunes"
         },
         {
-          "id": "6796864754",
-          "title": "BbY WOW",
-          "artistName": "KAROL G, Judeline & rusowsky",
-          "artistId": "290814601",
-          "albumId": "6796864741",
-          "albumTitle": "NO ME ARREPIENTO DE SENTIR TANTO",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/66/b2/2b66b26c-ab23-faa1-c4ee-06fa2cce8f76/26UM1IM00558.rgb.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/08/da/f308da3d-00cc-7682-7be9-87cb882f4ea5/mzaf_129115212197250565.plus.aac.p.m4a",
+          "id": "1710983279",
+          "title": "PERRO NEGRO",
+          "artistName": "Bad Bunny & Feid",
+          "artistId": "1126808565",
+          "albumId": "1710982865",
+          "albumTitle": "nadie sabe lo que va a pasar mañana",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/e0/31/00e0311e-9dab-fd0c-fc37-ee3d36aafbf3/197190137897.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/66/2f/7d662f25-7023-0301-f9dc-0e8ce7155a56/mzaf_11838409189562420602.plus.aac.p.m4a",
           "downloadAllowed": false,
           "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
           "isFullStream": false,
-          "durationSec": 226,
-          "releaseDate": "2026-08-05T12:00:00Z",
-          "genre": "Urbano latino",
-          "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/co/album/bby-wow/6796864741?i=6796864754&uo=4",
-          "externalUrl": "https://music.apple.com/co/album/bby-wow/6796864741?i=6796864754&uo=4",
+          "durationSec": 163,
+          "releaseDate": "2023-10-13T12:00:00Z",
+          "genre": "Música latina",
+          "explicit": true,
+          "appleMusicUrl": "https://music.apple.com/co/album/perro-negro/1710982865?i=1710983279&uo=4",
+          "externalUrl": "https://music.apple.com/co/album/perro-negro/1710982865?i=1710983279&uo=4",
           "source": "itunes"
         },
         {
@@ -2051,23 +2072,23 @@
           "source": "itunes"
         },
         {
-          "id": "1710983279",
-          "title": "PERRO NEGRO",
-          "artistName": "Bad Bunny & Feid",
-          "artistId": "1126808565",
-          "albumId": "1710982865",
-          "albumTitle": "nadie sabe lo que va a pasar mañana",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/e0/31/00e0311e-9dab-fd0c-fc37-ee3d36aafbf3/197190137897.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/66/2f/7d662f25-7023-0301-f9dc-0e8ce7155a56/mzaf_11838409189562420602.plus.aac.p.m4a",
+          "id": "6818353346",
+          "title": "Vuelve",
+          "artistName": "Anuel AA",
+          "artistId": "996166916",
+          "albumId": "6818353344",
+          "albumTitle": "Vuelve - Single",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/2c/c3/432cc3a0-debd-4cec-67a1-8b3720402308/885288743814.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/c1/9c/1fc19cfe-7f24-9b8e-e626-478214c825ca/mzaf_5711188639157365114.plus.aac.p.m4a",
           "downloadAllowed": false,
           "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
           "isFullStream": false,
-          "durationSec": 163,
-          "releaseDate": "2023-10-13T12:00:00Z",
-          "genre": "Música latina",
+          "durationSec": 290,
+          "releaseDate": "2026-10-09T12:00:00Z",
+          "genre": "Urbano latino",
           "explicit": true,
-          "appleMusicUrl": "https://music.apple.com/co/album/perro-negro/1710982865?i=1710983279&uo=4",
-          "externalUrl": "https://music.apple.com/co/album/perro-negro/1710982865?i=1710983279&uo=4",
+          "appleMusicUrl": "https://music.apple.com/co/album/vuelve/6818353344?i=6818353346&uo=4",
+          "externalUrl": "https://music.apple.com/co/album/vuelve/6818353344?i=6818353346&uo=4",
           "source": "itunes"
         },
         {
@@ -2088,26 +2109,6 @@
           "explicit": true,
           "appleMusicUrl": "https://music.apple.com/co/album/yonaguni/1570323047?i=1570323056&uo=4",
           "externalUrl": "https://music.apple.com/co/album/yonaguni/1570323047?i=1570323056&uo=4",
-          "source": "itunes"
-        },
-        {
-          "id": "6818353346",
-          "title": "Vuelve",
-          "artistName": "Anuel AA",
-          "artistId": "996166916",
-          "albumId": "6818353344",
-          "albumTitle": "Vuelve - Single",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/2c/c3/432cc3a0-debd-4cec-67a1-8b3720402308/885288743814.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/c1/9c/1fc19cfe-7f24-9b8e-e626-478214c825ca/mzaf_5711188639157365114.plus.aac.p.m4a",
-          "downloadAllowed": false,
-          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
-          "isFullStream": false,
-          "durationSec": 290,
-          "releaseDate": "2026-10-09T12:00:00Z",
-          "genre": "Urbano latino",
-          "explicit": true,
-          "appleMusicUrl": "https://music.apple.com/co/album/vuelve/6818353344?i=6818353346&uo=4",
-          "externalUrl": "https://music.apple.com/co/album/vuelve/6818353344?i=6818353346&uo=4",
           "source": "itunes"
         },
         {
@@ -2177,19 +2178,6 @@
     "MX": {
       "albums": [
         {
-          "id": "6847771721",
-          "title": "EL GREEN PRINT: La Saga (Disc 3) - BABYXXITA MOR - EP",
-          "artistName": "Feid & Álvaro Díaz",
-          "artistId": "194502100",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/d4/64/23d4642a-b0ad-54c0-7787-c10221989781/26UM1IM59696.rgb.jpg/600x600bb.jpg",
-          "releaseDate": "2026-12-18",
-          "genre": "Música",
-          "format": "ep",
-          "appleMusicUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
-          "externalUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
-          "source": "apple-rss"
-        },
-        {
           "id": "6847755966",
           "title": "Pisteando Con La Regida, Vol. 4",
           "artistName": "Fuerza Regida",
@@ -2200,6 +2188,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/mx/album/pisteando-con-la-regida-vol-4/6847755966",
           "externalUrl": "https://music.apple.com/mx/album/pisteando-con-la-regida-vol-4/6847755966",
+          "source": "apple-rss"
+        },
+        {
+          "id": "6847771721",
+          "title": "EL GREEN PRINT: La Saga (Disc 3) - BABYXXITA MOR - EP",
+          "artistName": "Feid & Álvaro Díaz",
+          "artistId": "194502100",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/d4/64/23d4642a-b0ad-54c0-7787-c10221989781/26UM1IM59696.rgb.jpg/600x600bb.jpg",
+          "releaseDate": "2026-12-18",
+          "genre": "Música",
+          "format": "ep",
+          "appleMusicUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
+          "externalUrl": "https://music.apple.com/mx/album/el-green-print-la-saga-disc-3-babyxxita-mor-ep/6847771721",
           "source": "apple-rss"
         },
         {
@@ -2216,19 +2217,6 @@
           "source": "apple-rss"
         },
         {
-          "id": "6839341139",
-          "title": "Real Hasta La Muerte II",
-          "artistName": "Anuel AA",
-          "artistId": "996166916",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
-          "releaseDate": "2026-11-26",
-          "genre": "Música",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
-          "externalUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
-          "source": "apple-rss"
-        },
-        {
           "id": "6830348828",
           "title": "ATRAVESAO",
           "artistName": "Rey Quinto",
@@ -2239,6 +2227,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/mx/album/atravesao/6830348828",
           "externalUrl": "https://music.apple.com/mx/album/atravesao/6830348828",
+          "source": "apple-rss"
+        },
+        {
+          "id": "6839341139",
+          "title": "Real Hasta La Muerte II",
+          "artistName": "Anuel AA",
+          "artistId": "996166916",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
+          "releaseDate": "2026-11-26",
+          "genre": "Música",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
+          "externalUrl": "https://music.apple.com/mx/album/real-hasta-la-muerte-ii/6839341139",
           "source": "apple-rss"
         },
         {
@@ -2281,19 +2282,6 @@
           "source": "apple-rss"
         },
         {
-          "id": "1622045624",
-          "title": "Un Verano Sin Ti",
-          "artistName": "Bad Bunny",
-          "artistId": "1126808565",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg/600x600bb.jpg",
-          "releaseDate": "2022-05-06",
-          "genre": "Música latina",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/mx/album/un-verano-sin-ti/1622045624",
-          "externalUrl": "https://music.apple.com/mx/album/un-verano-sin-ti/1622045624",
-          "source": "apple-rss"
-        },
-        {
           "id": "1787022393",
           "title": "DeBÍ TiRAR MáS FOToS",
           "artistName": "Bad Bunny",
@@ -2304,6 +2292,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/mx/album/deb%C3%AD-tirar-m%C3%A1s-fotos/1787022393",
           "externalUrl": "https://music.apple.com/mx/album/deb%C3%AD-tirar-m%C3%A1s-fotos/1787022393",
+          "source": "apple-rss"
+        },
+        {
+          "id": "1622045624",
+          "title": "Un Verano Sin Ti",
+          "artistName": "Bad Bunny",
+          "artistId": "1126808565",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg/600x600bb.jpg",
+          "releaseDate": "2022-05-06",
+          "genre": "Música latina",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/mx/album/un-verano-sin-ti/1622045624",
+          "externalUrl": "https://music.apple.com/mx/album/un-verano-sin-ti/1622045624",
           "source": "apple-rss"
         },
         {
@@ -3065,19 +3066,6 @@
     "AR": {
       "albums": [
         {
-          "id": "6839341139",
-          "title": "Real Hasta La Muerte II",
-          "artistName": "Anuel AA",
-          "artistId": "996166916",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
-          "releaseDate": "2026-11-26",
-          "genre": "Música",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ar/album/real-hasta-la-muerte-ii/6839341139",
-          "externalUrl": "https://music.apple.com/ar/album/real-hasta-la-muerte-ii/6839341139",
-          "source": "apple-rss"
-        },
-        {
           "id": "6826373481",
           "title": "BAILAR O MORIR",
           "artistName": "BOM, Miranda! & Lali",
@@ -3088,6 +3076,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/ar/album/bailar-o-morir/6826373481",
           "externalUrl": "https://music.apple.com/ar/album/bailar-o-morir/6826373481",
+          "source": "apple-rss"
+        },
+        {
+          "id": "6839341139",
+          "title": "Real Hasta La Muerte II",
+          "artistName": "Anuel AA",
+          "artistId": "996166916",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
+          "releaseDate": "2026-11-26",
+          "genre": "Música",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/ar/album/real-hasta-la-muerte-ii/6839341139",
+          "externalUrl": "https://music.apple.com/ar/album/real-hasta-la-muerte-ii/6839341139",
           "source": "apple-rss"
         },
         {
@@ -3156,32 +3157,6 @@
           "source": "apple-rss"
         },
         {
-          "id": "6842010139",
-          "title": "El Club de la Pelea II",
-          "artistName": "Airbag",
-          "artistId": "457869742",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/fe/10/03fe1006-f423-e851-29ee-4bdfd08568b1/711641503743.jpg/600x600bb.jpg",
-          "releaseDate": "2026-12-03",
-          "genre": "Música latina",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ar/album/el-club-de-la-pelea-ii/6842010139",
-          "externalUrl": "https://music.apple.com/ar/album/el-club-de-la-pelea-ii/6842010139",
-          "source": "apple-rss"
-        },
-        {
-          "id": "1839970139",
-          "title": "La Vida Era Más Corta",
-          "artistName": "Milo j",
-          "artistId": "1597598951",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/a6/33/f5a63325-8bd8-7e36-8850-878e2522169e/196873615486.jpg/600x600bb.jpg",
-          "releaseDate": "2025-09-25",
-          "genre": "Música",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ar/album/la-vida-era-m%C3%A1s-corta/1839970139",
-          "externalUrl": "https://music.apple.com/ar/album/la-vida-era-m%C3%A1s-corta/1839970139",
-          "source": "apple-rss"
-        },
-        {
           "id": "1622045624",
           "title": "Un Verano Sin Ti",
           "artistName": "Bad Bunny",
@@ -3195,6 +3170,19 @@
           "source": "apple-rss"
         },
         {
+          "id": "6842010139",
+          "title": "El Club de la Pelea II",
+          "artistName": "Airbag",
+          "artistId": "457869742",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/fe/10/03fe1006-f423-e851-29ee-4bdfd08568b1/711641503743.jpg/600x600bb.jpg",
+          "releaseDate": "2026-12-03",
+          "genre": "Música latina",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/ar/album/el-club-de-la-pelea-ii/6842010139",
+          "externalUrl": "https://music.apple.com/ar/album/el-club-de-la-pelea-ii/6842010139",
+          "source": "apple-rss"
+        },
+        {
           "id": "6830187889",
           "title": "A Veces Solo Me Divierto",
           "artistName": "Duki",
@@ -3205,6 +3193,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/ar/album/a-veces-solo-me-divierto/6830187889",
           "externalUrl": "https://music.apple.com/ar/album/a-veces-solo-me-divierto/6830187889",
+          "source": "apple-rss"
+        },
+        {
+          "id": "1839970139",
+          "title": "La Vida Era Más Corta",
+          "artistName": "Milo j",
+          "artistId": "1597598951",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/a6/33/f5a63325-8bd8-7e36-8850-878e2522169e/196873615486.jpg/600x600bb.jpg",
+          "releaseDate": "2025-09-25",
+          "genre": "Música",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/ar/album/la-vida-era-m%C3%A1s-corta/1839970139",
+          "externalUrl": "https://music.apple.com/ar/album/la-vida-era-m%C3%A1s-corta/1839970139",
           "source": "apple-rss"
         },
         {
@@ -3523,20 +3524,6 @@
           "source": "itunes"
         },
         {
-          "id": "6824297817",
-          "title": "4K - Single",
-          "artistName": "El Alfa, Darell & Noriel",
-          "artistId": "382854362",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/24/d1/f724d1c8-cfbd-71e8-81aa-e263709afe12/1550543.jpg/600x600bb.jpg",
-          "releaseDate": "2020-03-12T07:00:00Z",
-          "genre": "Alternativa",
-          "trackCount": 1,
-          "format": "single",
-          "appleMusicUrl": "https://music.apple.com/do/album/4k-single/6824297817?uo=4",
-          "externalUrl": "https://music.apple.com/do/album/4k-single/6824297817?uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "1695619791",
           "title": "La Mamá de la Mamá (feat. Chael Produciendo) - Single",
           "artistName": "El Alfa, CJ & El Cherry Scom",
@@ -3562,6 +3549,20 @@
           "format": "single",
           "appleMusicUrl": "https://music.apple.com/do/album/4k-single/1690659001?uo=4",
           "externalUrl": "https://music.apple.com/do/album/4k-single/1690659001?uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "6824297817",
+          "title": "4K - Single",
+          "artistName": "El Alfa, Darell & Noriel",
+          "artistId": "382854362",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/24/d1/f724d1c8-cfbd-71e8-81aa-e263709afe12/1550543.jpg/600x600bb.jpg",
+          "releaseDate": "2020-03-12T07:00:00Z",
+          "genre": "Alternativa",
+          "trackCount": 1,
+          "format": "single",
+          "appleMusicUrl": "https://music.apple.com/do/album/4k-single/6824297817?uo=4",
+          "externalUrl": "https://music.apple.com/do/album/4k-single/6824297817?uo=4",
           "source": "itunes"
         },
         {
@@ -4101,26 +4102,6 @@
           "source": "itunes"
         },
         {
-          "id": "6820256590",
-          "title": "LAMBO",
-          "artistName": "Kris R. & Cris MJ",
-          "artistId": "594279149",
-          "albumId": "6820256399",
-          "albumTitle": "ETDK 2",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/b9/5e/fcb95e94-7e2a-16d2-9ce4-cd85db296abc/1200220269273.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/77/45/54774562-e0c8-0fa5-a8ca-d1b05b5f4045/mzaf_14664754132806437550.plus.aac.p.m4a",
-          "downloadAllowed": false,
-          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
-          "isFullStream": false,
-          "durationSec": 165,
-          "releaseDate": "2026-10-15T12:00:00Z",
-          "genre": "Urbano latino",
-          "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/cl/album/lambo/6820256399?i=6820256590&uo=4",
-          "externalUrl": "https://music.apple.com/cl/album/lambo/6820256399?i=6820256590&uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "1758370403",
           "title": "QUE LE DÉ",
           "artistName": "NES & Cris MJ",
@@ -4138,6 +4119,26 @@
           "explicit": false,
           "appleMusicUrl": "https://music.apple.com/cl/album/que-le-d%C3%A9/1758369880?i=1758370403&uo=4",
           "externalUrl": "https://music.apple.com/cl/album/que-le-d%C3%A9/1758369880?i=1758370403&uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "6820256590",
+          "title": "LAMBO",
+          "artistName": "Kris R. & Cris MJ",
+          "artistId": "594279149",
+          "albumId": "6820256399",
+          "albumTitle": "ETDK 2",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/b9/5e/fcb95e94-7e2a-16d2-9ce4-cd85db296abc/1200220269273.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/77/45/54774562-e0c8-0fa5-a8ca-d1b05b5f4045/mzaf_14664754132806437550.plus.aac.p.m4a",
+          "downloadAllowed": false,
+          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
+          "isFullStream": false,
+          "durationSec": 165,
+          "releaseDate": "2026-10-15T12:00:00Z",
+          "genre": "Urbano latino",
+          "explicit": false,
+          "appleMusicUrl": "https://music.apple.com/cl/album/lambo/6820256399?i=6820256590&uo=4",
+          "externalUrl": "https://music.apple.com/cl/album/lambo/6820256399?i=6820256590&uo=4",
           "source": "itunes"
         },
         {
@@ -4355,20 +4356,6 @@
           "source": "itunes"
         },
         {
-          "id": "6842271962",
-          "title": "Una Lluvia De Rosas 25 Aniversario (Remasterizado 2024)",
-          "artistName": "Los Ángeles Azules",
-          "artistId": "3500477",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/74/13/947413a8-364f-6307-3576-20fa80a0ef24/24UMGIM93939.rgb.jpg/600x600bb.jpg",
-          "releaseDate": "2024-11-01T07:00:00Z",
-          "genre": "Música mexicana",
-          "trackCount": 10,
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/pe/album/una-lluvia-de-rosas-25-aniversario-remasterizado-2024/6842271962?uo=4",
-          "externalUrl": "https://music.apple.com/pe/album/una-lluvia-de-rosas-25-aniversario-remasterizado-2024/6842271962?uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "1621148063",
           "title": "CUMBIA PERUANA - Single",
           "artistName": "ESENCIA COLOMBIANA DE aLBERTO Y jAMES ALMAZAN",
@@ -4380,6 +4367,20 @@
           "format": "single",
           "appleMusicUrl": "https://music.apple.com/pe/album/cumbia-peruana-single/1621148063?uo=4",
           "externalUrl": "https://music.apple.com/pe/album/cumbia-peruana-single/1621148063?uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "6842271962",
+          "title": "Una Lluvia De Rosas 25 Aniversario (Remasterizado 2024)",
+          "artistName": "Los Ángeles Azules",
+          "artistId": "3500477",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/74/13/947413a8-364f-6307-3576-20fa80a0ef24/24UMGIM93939.rgb.jpg/600x600bb.jpg",
+          "releaseDate": "2024-11-01T07:00:00Z",
+          "genre": "Música mexicana",
+          "trackCount": 10,
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/pe/album/una-lluvia-de-rosas-25-aniversario-remasterizado-2024/6842271962?uo=4",
+          "externalUrl": "https://music.apple.com/pe/album/una-lluvia-de-rosas-25-aniversario-remasterizado-2024/6842271962?uo=4",
           "source": "itunes"
         },
         {
@@ -4577,16 +4578,16 @@
           "source": "apple-rss"
         },
         {
-          "id": "1672449253",
-          "title": "Villancicos Navideños",
-          "artistName": "Los Pibes Trujillo",
-          "artistId": "1563832755",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/10/6a/b8/106ab8fd-ec9f-e499-9ca5-ddcbe765cbca/8445162799799.jpg/600x600bb.jpg",
-          "releaseDate": "1996",
-          "genre": "Música",
+          "id": "1787022393",
+          "title": "DeBÍ TiRAR MáS FOToS",
+          "artistName": "Bad Bunny",
+          "artistId": "1126808565",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/5e/7e/905e7ed5-a8fa-a8f3-cd06-0028fdf3afaa/199066342442.jpg/600x600bb.jpg",
+          "releaseDate": "2025-01-05",
+          "genre": "Música latina",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ec/album/villancicos-navide%C3%B1os/1672449253",
-          "externalUrl": "https://music.apple.com/ec/album/villancicos-navide%C3%B1os/1672449253",
+          "appleMusicUrl": "https://music.apple.com/ec/album/deb%C3%AD-tirar-m%C3%A1s-fotos/1787022393",
+          "externalUrl": "https://music.apple.com/ec/album/deb%C3%AD-tirar-m%C3%A1s-fotos/1787022393",
           "source": "apple-rss"
         },
         {
@@ -4603,29 +4604,16 @@
           "source": "apple-rss"
         },
         {
-          "id": "1787022393",
-          "title": "DeBÍ TiRAR MáS FOToS",
-          "artistName": "Bad Bunny",
-          "artistId": "1126808565",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/5e/7e/905e7ed5-a8fa-a8f3-cd06-0028fdf3afaa/199066342442.jpg/600x600bb.jpg",
-          "releaseDate": "2025-01-05",
-          "genre": "Música latina",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ec/album/deb%C3%AD-tirar-m%C3%A1s-fotos/1787022393",
-          "externalUrl": "https://music.apple.com/ec/album/deb%C3%AD-tirar-m%C3%A1s-fotos/1787022393",
-          "source": "apple-rss"
-        },
-        {
-          "id": "1804142476",
-          "title": "111XPANTIA",
-          "artistName": "Fuerza Regida",
-          "artistId": "1275690475",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/0a/a3/510aa39f-7a41-b53c-70a0-6a0df60645bb/196872995978.jpg/600x600bb.jpg",
-          "releaseDate": "2025-05-02",
+          "id": "1672449253",
+          "title": "Villancicos Navideños",
+          "artistName": "Los Pibes Trujillo",
+          "artistId": "1563832755",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/10/6a/b8/106ab8fd-ec9f-e499-9ca5-ddcbe765cbca/8445162799799.jpg/600x600bb.jpg",
+          "releaseDate": "1996",
           "genre": "Música",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ec/album/111xpantia/1804142476",
-          "externalUrl": "https://music.apple.com/ec/album/111xpantia/1804142476",
+          "appleMusicUrl": "https://music.apple.com/ec/album/villancicos-navide%C3%B1os/1672449253",
+          "externalUrl": "https://music.apple.com/ec/album/villancicos-navide%C3%B1os/1672449253",
           "source": "apple-rss"
         },
         {
@@ -4642,16 +4630,16 @@
           "source": "apple-rss"
         },
         {
-          "id": "6796864741",
-          "title": "NO ME ARREPIENTO DE SENTIR TANTO",
-          "artistName": "KAROL G",
-          "artistId": "290814601",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/66/b2/2b66b26c-ab23-faa1-c4ee-06fa2cce8f76/26UM1IM00558.rgb.jpg/600x600bb.jpg",
-          "releaseDate": "2026-08-07",
-          "genre": "Música latina",
+          "id": "1804142476",
+          "title": "111XPANTIA",
+          "artistName": "Fuerza Regida",
+          "artistId": "1275690475",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/0a/a3/510aa39f-7a41-b53c-70a0-6a0df60645bb/196872995978.jpg/600x600bb.jpg",
+          "releaseDate": "2025-05-02",
+          "genre": "Música",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ec/album/no-me-arrepiento-de-sentir-tanto/6796864741",
-          "externalUrl": "https://music.apple.com/ec/album/no-me-arrepiento-de-sentir-tanto/6796864741",
+          "appleMusicUrl": "https://music.apple.com/ec/album/111xpantia/1804142476",
+          "externalUrl": "https://music.apple.com/ec/album/111xpantia/1804142476",
           "source": "apple-rss"
         },
         {
@@ -4668,16 +4656,29 @@
           "source": "apple-rss"
         },
         {
-          "id": "6843848490",
-          "title": "Rich & Broke",
-          "artistName": "Luar La L",
-          "artistId": "1447304177",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/c2/26/22c226e9-e8f1-48ea-5ad6-a1512bc5d3b5/1200220597079.jpg/600x600bb.jpg",
-          "releaseDate": "2026-12-17",
+          "id": "6796864741",
+          "title": "NO ME ARREPIENTO DE SENTIR TANTO",
+          "artistName": "KAROL G",
+          "artistId": "290814601",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/66/b2/2b66b26c-ab23-faa1-c4ee-06fa2cce8f76/26UM1IM00558.rgb.jpg/600x600bb.jpg",
+          "releaseDate": "2026-08-07",
+          "genre": "Música latina",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/ec/album/no-me-arrepiento-de-sentir-tanto/6796864741",
+          "externalUrl": "https://music.apple.com/ec/album/no-me-arrepiento-de-sentir-tanto/6796864741",
+          "source": "apple-rss"
+        },
+        {
+          "id": "1482212594",
+          "title": "The Academy (feat. Justin Quiles, Lenny Tavárez & Feid)",
+          "artistName": "Rich Music LTD, Sech & Dalex",
+          "artistId": "1479628030",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6d/33/60/6d336061-489d-0f27-8f36-c60f115f0d88/192641380174_Cover.jpg/600x600bb.jpg",
+          "releaseDate": "2019-10-11",
           "genre": "Música",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/ec/album/rich-broke/6843848490",
-          "externalUrl": "https://music.apple.com/ec/album/rich-broke/6843848490",
+          "appleMusicUrl": "https://music.apple.com/ec/album/the-academy-feat-justin-quiles-lenny-tav%C3%A1rez-feid/1482212594",
+          "externalUrl": "https://music.apple.com/ec/album/the-academy-feat-justin-quiles-lenny-tav%C3%A1rez-feid/1482212594",
           "source": "apple-rss"
         }
       ],
@@ -4783,23 +4784,23 @@
           "source": "itunes"
         },
         {
-          "id": "1839961331",
-          "title": "Ecuador",
-          "artistName": "Sub Focus & Fireboy DML",
-          "artistId": "152742627",
-          "albumId": "1839961330",
-          "albumTitle": "Contact",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/ef/f3/deeff38d-f2c0-b82f-01e0-9c1ef483d91f/24UMGIM80263.rgb.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/e3/43/5fe343c5-d9b8-51a9-ac52-ed4cc586c4bc/mzaf_7126969250000860530.plus.aac.p.m4a",
+          "id": "1573232192",
+          "title": "Ecuador (Extended Mix)",
+          "artistName": "Sash! & Olly James",
+          "artistId": "118704973",
+          "albumId": "1573232181",
+          "albumTitle": "Ecuador (Extended Mix) - Single",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/da/8d/bf/da8dbf97-ce52-15c6-84e7-6d7424c87b3f/8712944495089.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/af/af/81/afaf81b9-5238-5625-527e-730b84d98ad3/mzaf_18269283335601323893.plus.aac.p.m4a",
           "downloadAllowed": false,
           "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
           "isFullStream": false,
-          "durationSec": 193,
-          "releaseDate": "2025-11-21T12:00:00Z",
+          "durationSec": 234,
+          "releaseDate": "1997-06-02T12:00:00Z",
           "genre": "Dance",
           "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/ec/album/ecuador/1839961330?i=1839961331&uo=4",
-          "externalUrl": "https://music.apple.com/ec/album/ecuador/1839961330?i=1839961331&uo=4",
+          "appleMusicUrl": "https://music.apple.com/ec/album/ecuador-extended-mix/1573232181?i=1573232192&uo=4",
+          "externalUrl": "https://music.apple.com/ec/album/ecuador-extended-mix/1573232181?i=1573232192&uo=4",
           "source": "itunes"
         }
       ],
@@ -4907,20 +4908,6 @@
           "source": "itunes"
         },
         {
-          "id": "1747417367",
-          "title": "Orion - Single",
-          "artistName": "Boza & ELENA ROSE",
-          "artistId": "1475788251",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/c1/b2/42c1b2e9-0d5f-98c4-c62a-378c3f29e687/196872098631.jpg/600x600bb.jpg",
-          "releaseDate": "2024-05-29T07:00:00Z",
-          "genre": "Urbano latino",
-          "trackCount": 1,
-          "format": "single",
-          "appleMusicUrl": "https://music.apple.com/pa/album/orion-single/1747417367?uo=4",
-          "externalUrl": "https://music.apple.com/pa/album/orion-single/1747417367?uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "1747034846",
           "title": "Orion - Single",
           "artistName": "Boza",
@@ -4932,6 +4919,20 @@
           "format": "single",
           "appleMusicUrl": "https://music.apple.com/pa/album/orion-single/1747034846?uo=4",
           "externalUrl": "https://music.apple.com/pa/album/orion-single/1747034846?uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "1747417367",
+          "title": "Orion - Single",
+          "artistName": "Boza & ELENA ROSE",
+          "artistId": "1475788251",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/c1/b2/42c1b2e9-0d5f-98c4-c62a-378c3f29e687/196872098631.jpg/600x600bb.jpg",
+          "releaseDate": "2024-05-29T07:00:00Z",
+          "genre": "Urbano latino",
+          "trackCount": 1,
+          "format": "single",
+          "appleMusicUrl": "https://music.apple.com/pa/album/orion-single/1747417367?uo=4",
+          "externalUrl": "https://music.apple.com/pa/album/orion-single/1747417367?uo=4",
           "source": "itunes"
         },
         {
@@ -5179,23 +5180,23 @@
           "source": "itunes"
         },
         {
-          "id": "1840960449",
-          "title": "París",
-          "artistName": "Boza & Sech",
+          "id": "1727585635",
+          "title": "yayA",
+          "artistName": "Boza",
           "artistId": "1475788251",
-          "albumId": "1840960448",
-          "albumTitle": "París - Single",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/2f/7f/482f7fa6-d539-aaa0-45e5-6d9c856c094e/196873608747.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/1b/45/eb1b45d3-3c05-29fa-406a-f408ce7f8208/mzaf_6400744339349859299.plus.aac.p.m4a",
+          "albumId": "1727585629",
+          "albumTitle": "Par De Quina - EP",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/ab/39/06/ab3906a7-11cb-398e-f02c-36b2278a3770/196871800587.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/9e/c0/da9ec093-2365-0fb8-ed41-c8653bbf44ca/mzaf_6956822356867321303.plus.aac.p.m4a",
           "downloadAllowed": false,
           "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
           "isFullStream": false,
-          "durationSec": 189,
-          "releaseDate": "2025-09-25T12:00:00Z",
+          "durationSec": 160,
+          "releaseDate": "2024-02-01T12:00:00Z",
           "genre": "Urbano latino",
           "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/pa/album/par%C3%ADs/1840960448?i=1840960449&uo=4",
-          "externalUrl": "https://music.apple.com/pa/album/par%C3%ADs/1840960448?i=1840960449&uo=4",
+          "appleMusicUrl": "https://music.apple.com/pa/album/yaya/1727585629?i=1727585635&uo=4",
+          "externalUrl": "https://music.apple.com/pa/album/yaya/1727585629?i=1727585635&uo=4",
           "source": "itunes"
         },
         {
@@ -5797,26 +5798,6 @@
       ],
       "tracks": [
         {
-          "id": "6845631211",
-          "title": "40º",
-          "artistName": "Teto & Anitta",
-          "artistId": "1561735451",
-          "albumId": "6845630572",
-          "albumTitle": "Original",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/69/b1/b369b138-d35f-7da1-e8e0-6cd7d69226df/cover.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/97/42/f097420c-10b0-e78d-b68f-3a61ca1fac9d/mzaf_15524138151392006993.plus.aac.p.m4a",
-          "downloadAllowed": false,
-          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
-          "isFullStream": false,
-          "durationSec": 193,
-          "releaseDate": "2026-12-15T12:00:00Z",
-          "genre": "Afrobeats",
-          "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/br/album/40%C2%BA/6845630572?i=6845631211&uo=4",
-          "externalUrl": "https://music.apple.com/br/album/40%C2%BA/6845630572?i=6845631211&uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "6793770617",
           "title": "Você Já Sabe",
           "artistName": "Anitta & Los Brasileros",
@@ -5837,23 +5818,23 @@
           "source": "itunes"
         },
         {
-          "id": "664709255",
-          "title": "Meiga e Abusada",
-          "artistName": "Anitta",
-          "artistId": "597214610",
-          "albumId": "664708821",
-          "albumTitle": "Anitta (Bonus Track Version)",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/d2/b7/f3/d2b7f329-e79f-33ea-7d0a-1bfa5c245e18/825646428915.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/99/0a/88990a58-4695-7c41-8df5-d57e2dad085f/mzaf_5546520975247174758.plus.aac.p.m4a",
+          "id": "6845631211",
+          "title": "40º",
+          "artistName": "Teto & Anitta",
+          "artistId": "1561735451",
+          "albumId": "6845630572",
+          "albumTitle": "Original",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/69/b1/b369b138-d35f-7da1-e8e0-6cd7d69226df/cover.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/97/42/f097420c-10b0-e78d-b68f-3a61ca1fac9d/mzaf_15524138151392006993.plus.aac.p.m4a",
           "downloadAllowed": false,
           "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
           "isFullStream": false,
-          "durationSec": 229,
-          "releaseDate": "2012-07-06T12:00:00Z",
-          "genre": "Pop",
+          "durationSec": 193,
+          "releaseDate": "2026-12-15T12:00:00Z",
+          "genre": "Afrobeats",
           "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/br/album/meiga-e-abusada/664708821?i=664709255&uo=4",
-          "externalUrl": "https://music.apple.com/br/album/meiga-e-abusada/664708821?i=664709255&uo=4",
+          "appleMusicUrl": "https://music.apple.com/br/album/40%C2%BA/6845630572?i=6845631211&uo=4",
+          "externalUrl": "https://music.apple.com/br/album/40%C2%BA/6845630572?i=6845631211&uo=4",
           "source": "itunes"
         },
         {
@@ -5914,6 +5895,26 @@
           "explicit": false,
           "appleMusicUrl": "https://music.apple.com/br/album/vai-malandra-feat-tropkillaz-dj-yuri-martins/1325910966?i=1325912203&uo=4",
           "externalUrl": "https://music.apple.com/br/album/vai-malandra-feat-tropkillaz-dj-yuri-martins/1325910966?i=1325912203&uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "1044543493",
+          "title": "Bang",
+          "artistName": "Anitta",
+          "artistId": "597214610",
+          "albumId": "1044543490",
+          "albumTitle": "Bang",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/25/82/b1/2582b1a7-0982-7daa-9c07-565b524b7170/825646005178.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/14/c0/7814c0da-bfe3-9b8c-1e72-ffebe14d1af7/mzaf_12558556207527233136.plus.aac.p.m4a",
+          "downloadAllowed": false,
+          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
+          "isFullStream": false,
+          "durationSec": 191,
+          "releaseDate": "2015-10-09T12:00:00Z",
+          "genre": "Pop",
+          "explicit": false,
+          "appleMusicUrl": "https://music.apple.com/br/album/bang/1044543490?i=1044543493&uo=4",
+          "externalUrl": "https://music.apple.com/br/album/bang/1044543490?i=1044543493&uo=4",
           "source": "itunes"
         },
         {
@@ -6253,26 +6254,6 @@
           "source": "itunes"
         },
         {
-          "id": "1695221045",
-          "title": "Columbia",
-          "artistName": "Quevedo",
-          "artistId": "377761784",
-          "albumId": "1695221044",
-          "albumTitle": "Columbia - Single",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8a/d9/3e/8ad93ec4-5d61-9759-c92d-d9571b86224c/197338610251.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/9b/c2/0a9bc24e-9231-26d0-e492-cc4a098607d6/mzaf_18022283109657019339.plus.aac.p.m4a",
-          "downloadAllowed": false,
-          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
-          "isFullStream": false,
-          "durationSec": 186,
-          "releaseDate": "2023-07-07T12:00:00Z",
-          "genre": "Urbano latino",
-          "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/es/album/columbia/1695221044?i=1695221045&uo=4",
-          "externalUrl": "https://music.apple.com/es/album/columbia/1695221044?i=1695221045&uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "6816298049",
           "title": "Jukiar",
           "artistName": "Clarent & Quevedo",
@@ -6293,23 +6274,23 @@
           "source": "itunes"
         },
         {
-          "id": "1894272114",
-          "title": "NI BORRACHO",
+          "id": "1695221045",
+          "title": "Columbia",
           "artistName": "Quevedo",
           "artistId": "377761784",
-          "albumId": "1894271358",
-          "albumTitle": "EL BAIFO",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/e5/bf/56e5bfea-2071-1224-1c62-f6119195a949/8718521173821.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/d0/80/37d08007-f890-ed31-a747-9100ac667f2b/mzaf_3723444280142002916.plus.aac.p.m4a",
+          "albumId": "1695221044",
+          "albumTitle": "Columbia - Single",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8a/d9/3e/8ad93ec4-5d61-9759-c92d-d9571b86224c/197338610251.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/9b/c2/0a9bc24e-9231-26d0-e492-cc4a098607d6/mzaf_18022283109657019339.plus.aac.p.m4a",
           "downloadAllowed": false,
           "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
           "isFullStream": false,
-          "durationSec": 248,
-          "releaseDate": "2026-02-12T08:00:00Z",
-          "genre": "Pop",
+          "durationSec": 186,
+          "releaseDate": "2023-07-07T12:00:00Z",
+          "genre": "Urbano latino",
           "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/es/album/ni-borracho/1894271358?i=1894272114&uo=4",
-          "externalUrl": "https://music.apple.com/es/album/ni-borracho/1894271358?i=1894272114&uo=4",
+          "appleMusicUrl": "https://music.apple.com/es/album/columbia/1695221044?i=1695221045&uo=4",
+          "externalUrl": "https://music.apple.com/es/album/columbia/1695221044?i=1695221045&uo=4",
           "source": "itunes"
         },
         {
@@ -6330,6 +6311,26 @@
           "explicit": false,
           "appleMusicUrl": "https://music.apple.com/es/album/quevedo-bzrp-music-sessions-vol-52-66/1632746799?i=1632746802&uo=4",
           "externalUrl": "https://music.apple.com/es/album/quevedo-bzrp-music-sessions-vol-52-66/1632746799?i=1632746802&uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "1800519698",
+          "title": "Still Luvin",
+          "artistName": "Delaossa, Quevedo & Bigla The kid",
+          "artistId": "945417069",
+          "albumId": "1800519691",
+          "albumTitle": "Still Luvin - Single",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/67/9d/fd/679dfda5-ae33-4e48-72f6-42974c854b01/195081563084.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/a7/bf/9ca7bf7b-8a08-d315-6edd-c8d535f1b776/mzaf_17843997775033487233.plus.aac.p.m4a",
+          "downloadAllowed": false,
+          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
+          "isFullStream": false,
+          "durationSec": 247,
+          "releaseDate": "2025-03-13T12:00:00Z",
+          "genre": "Pop",
+          "explicit": false,
+          "appleMusicUrl": "https://music.apple.com/es/album/still-luvin/1800519691?i=1800519698&uo=4",
+          "externalUrl": "https://music.apple.com/es/album/still-luvin/1800519691?i=1800519698&uo=4",
           "source": "itunes"
         },
         {
@@ -6373,26 +6374,6 @@
           "source": "itunes"
         },
         {
-          "id": "6842493002",
-          "title": "Berghain",
-          "artistName": "Louis Philippson, Esther Abrami & The City of Prague Philharmonic Orchestra",
-          "artistId": "1702185842",
-          "albumId": "6842492987",
-          "albumTitle": "Masquerade",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/f6/16/57f616e8-b753-82dd-ccb4-dbaa094c970d/196874747674.jpg/600x600bb.jpg",
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/0e/d1/9b0ed128-fa33-01da-a390-1646ebfd0a59/mzaf_1332146223560460259.plus.aac.p.m4a",
-          "downloadAllowed": false,
-          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
-          "isFullStream": false,
-          "durationSec": 182,
-          "releaseDate": "2026-12-18T08:00:00Z",
-          "genre": "Crossover clásico",
-          "explicit": false,
-          "appleMusicUrl": "https://music.apple.com/es/album/berghain/6842492987?i=6842493002&uo=4",
-          "externalUrl": "https://music.apple.com/es/album/berghain/6842492987?i=6842493002&uo=4",
-          "source": "itunes"
-        },
-        {
           "id": "1542103215",
           "title": "LA NOCHE DE ANOCHE",
           "artistName": "Bad Bunny & ROSALÍA",
@@ -6430,6 +6411,26 @@
           "explicit": false,
           "appleMusicUrl": "https://music.apple.com/es/album/yo-x-ti-t%C3%BA-x-m%C3%AD/1475557993?i=1475557994&uo=4",
           "externalUrl": "https://music.apple.com/es/album/yo-x-ti-t%C3%BA-x-m%C3%AD/1475557993?i=1475557994&uo=4",
+          "source": "itunes"
+        },
+        {
+          "id": "6842493002",
+          "title": "Berghain",
+          "artistName": "Louis Philippson, Esther Abrami & The City of Prague Philharmonic Orchestra",
+          "artistId": "1702185842",
+          "albumId": "6842492987",
+          "albumTitle": "Masquerade",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/f6/16/57f616e8-b753-82dd-ccb4-dbaa094c970d/196874747674.jpg/600x600bb.jpg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/0e/d1/9b0ed128-fa33-01da-a390-1646ebfd0a59/mzaf_1332146223560460259.plus.aac.p.m4a",
+          "downloadAllowed": false,
+          "licenseName": "Vista previa oficial 30s (Apple / iTunes)",
+          "isFullStream": false,
+          "durationSec": 182,
+          "releaseDate": "2026-12-18T08:00:00Z",
+          "genre": "Crossover clásico",
+          "explicit": false,
+          "appleMusicUrl": "https://music.apple.com/es/album/berghain/6842492987?i=6842493002&uo=4",
+          "externalUrl": "https://music.apple.com/es/album/berghain/6842492987?i=6842493002&uo=4",
           "source": "itunes"
         },
         {
@@ -6498,19 +6499,6 @@
           "source": "apple-rss"
         },
         {
-          "id": "6834596383",
-          "title": "everything i said i am. / everything she said she is.",
-          "artistName": "YFN Lucci",
-          "artistId": "957498371",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/600x600bb.jpg",
-          "releaseDate": "2026-11-20",
-          "genre": "Hip-Hop/Rap",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
-          "externalUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
-          "source": "apple-rss"
-        },
-        {
           "id": "1889992111",
           "title": "you seem pretty sad for a girl so in love",
           "artistName": "Olivia Rodrigo",
@@ -6521,6 +6509,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
           "externalUrl": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
+          "source": "apple-rss"
+        },
+        {
+          "id": "6834596383",
+          "title": "everything i said i am. / everything she said she is.",
+          "artistName": "YFN Lucci",
+          "artistId": "957498371",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/600x600bb.jpg",
+          "releaseDate": "2026-11-20",
+          "genre": "Hip-Hop/Rap",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
+          "externalUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
           "source": "apple-rss"
         },
         {
@@ -6537,19 +6538,6 @@
           "source": "apple-rss"
         },
         {
-          "id": "6769568449",
-          "title": "ICEMAN",
-          "artistName": "Drake",
-          "artistId": "271256",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/600x600bb.jpg",
-          "releaseDate": "2026-05-15",
-          "genre": "Hip-Hop/Rap",
-          "format": "album",
-          "appleMusicUrl": "https://music.apple.com/us/album/iceman/6769568449",
-          "externalUrl": "https://music.apple.com/us/album/iceman/6769568449",
-          "source": "apple-rss"
-        },
-        {
           "id": "1650319526",
           "title": "A Charlie Brown Christmas (Original 1965 TV Soundtrack) [2022 Mix]",
           "artistName": "Vince Guaraldi Trio",
@@ -6563,16 +6551,16 @@
           "source": "apple-rss"
         },
         {
-          "id": "6839341139",
-          "title": "Real Hasta La Muerte II",
-          "artistName": "Anuel AA",
-          "artistId": "996166916",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
-          "releaseDate": "2026-11-26",
-          "genre": "Music",
+          "id": "6769568449",
+          "title": "ICEMAN",
+          "artistName": "Drake",
+          "artistId": "271256",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/600x600bb.jpg",
+          "releaseDate": "2026-05-15",
+          "genre": "Hip-Hop/Rap",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/us/album/real-hasta-la-muerte-ii/6839341139",
-          "externalUrl": "https://music.apple.com/us/album/real-hasta-la-muerte-ii/6839341139",
+          "appleMusicUrl": "https://music.apple.com/us/album/iceman/6769568449",
+          "externalUrl": "https://music.apple.com/us/album/iceman/6769568449",
           "source": "apple-rss"
         },
         {
@@ -6589,16 +6577,16 @@
           "source": "apple-rss"
         },
         {
-          "id": "1440642493",
-          "title": "Take Care (Deluxe Version)",
-          "artistName": "Drake",
-          "artistId": "271256",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/74/fb/d3/74fbd365-bd52-23b4-604b-7f164407b0a9/00602527899107.rgb.jpg/600x600bb.jpg",
-          "releaseDate": "2011-11-15",
-          "genre": "Hip-Hop/Rap",
+          "id": "6839341139",
+          "title": "Real Hasta La Muerte II",
+          "artistName": "Anuel AA",
+          "artistId": "996166916",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/b9/53/05b9530f-a9b2-37a4-3f91-fdbbac74f231/711641426653.jpg/600x600bb.jpg",
+          "releaseDate": "2026-11-26",
+          "genre": "Music",
           "format": "album",
-          "appleMusicUrl": "https://music.apple.com/us/album/take-care-deluxe-version/1440642493",
-          "externalUrl": "https://music.apple.com/us/album/take-care-deluxe-version/1440642493",
+          "appleMusicUrl": "https://music.apple.com/us/album/real-hasta-la-muerte-ii/6839341139",
+          "externalUrl": "https://music.apple.com/us/album/real-hasta-la-muerte-ii/6839341139",
           "source": "apple-rss"
         },
         {
@@ -6611,6 +6599,19 @@
           "format": "album",
           "appleMusicUrl": "https://music.apple.com/us/album/grand-theft-auto-vi-the-album-deluxe-edition/6839091071",
           "externalUrl": "https://music.apple.com/us/album/grand-theft-auto-vi-the-album-deluxe-edition/6839091071",
+          "source": "apple-rss"
+        },
+        {
+          "id": "1802103958",
+          "title": "I’m The Problem",
+          "artistName": "Morgan Wallen",
+          "artistId": "829142092",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/600x600bb.jpg",
+          "releaseDate": "2025-05-16",
+          "genre": "Country",
+          "format": "album",
+          "appleMusicUrl": "https://music.apple.com/us/album/im-the-problem/1802103958",
+          "externalUrl": "https://music.apple.com/us/album/im-the-problem/1802103958",
           "source": "apple-rss"
         }
       ],
